@@ -2,6 +2,7 @@
 // Palette source: https://ethanschoonover.com/solarized/
 // Sharp corners idk
 // v1 colors.semantic.feedback: "#586e75"
+// LUTE code-editor syntax roles adapted from Solarized Vim basic highlighting groups (altercation/solarized vim-colors-solarized).
 {
     "metadata": {
         "name": "Solarized Dark",
@@ -120,6 +121,69 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#859900",
+                "strings": "#2aa198",
+                "functions": "#268bd2",
+                "variables": "#268bd2",
+                "types": "#b58900",
+                "numbers": "#2aa198",
+                "constants": "#2aa198",
+                "comments": {
+                    "foreground": "#586e75",
+                    "italic": true
+                },
+                "operators": "#859900",
+                "punctuation": "#dc322f",
+                "parameters": "#268bd2",
+                "properties": "#268bd2",
+                "namespaces": "#b58900",
+                "booleans": "#2aa198",
+                "escapes": "#dc322f",
+                "tags": "#268bd2",
+                "preprocessor": "#cb4b16",
+                "builtins": "#b58900",
+                "methods": "#268bd2",
+                "classes": "#b58900",
+                "interfaces": "#b58900",
+                "enums": "#b58900",
+                "enum_members": "#2aa198",
+                "fields": "#268bd2",
+                "attributes": "#cb4b16",
+                "decorators": "#cb4b16",
+                "macros": "#cb4b16",
+                "imports": "#cb4b16",
+                "modules": "#b58900",
+                "regex": "#dc322f",
+                "characters": "#2aa198",
+                "special_strings": "#dc322f",
+                "documentation": {
+                    "foreground": "#586e75",
+                    "italic": true
+                },
+                "documentation_tags": "#cb4b16",
+                "labels": "#859900",
+                "exceptions": "#859900",
+                "special_identifiers": "#dc322f",
+                "self_references": "#268bd2",
+                "type_parameters": "#b58900",
+                "annotations": "#cb4b16",
+                "markup_headings": "#268bd2",
+                "markup_links": "#268bd2",
+                "markup_code": "#2aa198",
+                "markup_emphasis": {
+                    "foreground": "#839496",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#839496",
+                    "bold": true
+                },
+                "diff_added": "#859900",
+                "diff_removed": "#dc322f"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {

@@ -2,6 +2,7 @@
 // Palette: https://github.com/catppuccin/palette
 // Aims for a soft rounded look. Use with an anime landscape wallpaper!!
 // v1 colors.semantic.feedback: "#b8c0e0"
+// LUTE code-editor syntax roles adapted from Catppuccin Macchiato syntax and Tree-sitter groups (catppuccin/nvim).
 {
     "metadata": {
         "name": "Catppuccin Macchiato",
@@ -106,6 +107,66 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#c6a0f6",
+                "strings": "#a6da95",
+                "functions": "#8aadf4",
+                "variables": "#f0c6c6",
+                "types": "#eed49f",
+                "numbers": "#f5a97f",
+                "constants": "#f5a97f",
+                "comments": "#939ab7",
+                "operators": "#91d7e3",
+                "punctuation": "#939ab7",
+                "parameters": "#ee99a0",
+                "properties": "#b7bdf8",
+                "namespaces": "#eed49f",
+                "booleans": "#f5a97f",
+                "escapes": "#f5bde6",
+                "tags": "#8aadf4",
+                "preprocessor": "#f5bde6",
+                "builtins": "#f5a97f",
+                "methods": "#8aadf4",
+                "classes": "#eed49f",
+                "interfaces": "#eed49f",
+                "enums": "#eed49f",
+                "enum_members": "#f5a97f",
+                "fields": "#b7bdf8",
+                "attributes": "#f5a97f",
+                "decorators": "#f5a97f",
+                "macros": "#f5bde6",
+                "imports": "#c6a0f6",
+                "modules": "#eed49f",
+                "regex": "#f5bde6",
+                "characters": "#8bd5ca",
+                "special_strings": "#f5bde6",
+                "documentation": "#939ab7",
+                "documentation_tags": "#f5bde6",
+                "labels": "#7dc4e4",
+                "exceptions": "#c6a0f6",
+                "special_identifiers": "#ed8796",
+                "self_references": "#ed8796",
+                "type_parameters": "#ee99a0",
+                "annotations": "#f5a97f",
+                "markup_headings": "#8aadf4",
+                "markup_links": {
+                    "foreground": "#b7bdf8",
+                    "underline": "single"
+                },
+                "markup_code": "#a6da95",
+                "markup_emphasis": {
+                    "foreground": "#ed8796",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#ed8796",
+                    "bold": true
+                },
+                "diff_added": "#a6da95",
+                "diff_removed": "#ed8796"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {

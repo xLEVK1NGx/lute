@@ -2,6 +2,7 @@
 // Palette source: https://github.com/nordtheme/xresources
 // It's just nord
 // v1 colors.semantic.feedback: "#4c566a"
+// LUTE code-editor syntax roles adapted from Nord Vim language base groups and Markdown groups (nordtheme/vim colors/nord.vim).
 {
     "metadata": {
         "name": "Nord",
@@ -118,6 +119,63 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#81a1c1",
+                "strings": "#a3be8c",
+                "functions": "#88c0d0",
+                "variables": "#d8dee9",
+                "types": "#81a1c1",
+                "numbers": "#b48ead",
+                "constants": "#d8dee9",
+                "comments": "#616e88",
+                "operators": "#81a1c1",
+                "punctuation": "#e5e9f0",
+                "parameters": "#d8dee9",
+                "properties": "#d8dee9",
+                "namespaces": "#81a1c1",
+                "booleans": "#81a1c1",
+                "escapes": "#ebcb8b",
+                "tags": "#d8dee9",
+                "preprocessor": "#81a1c1",
+                "builtins": "#81a1c1",
+                "methods": "#88c0d0",
+                "classes": "#81a1c1",
+                "interfaces": "#81a1c1",
+                "enums": "#81a1c1",
+                "enum_members": "#d8dee9",
+                "fields": "#d8dee9",
+                "attributes": "#d08770",
+                "decorators": "#d08770",
+                "macros": "#81a1c1",
+                "imports": "#81a1c1",
+                "modules": "#5e81ac",
+                "regex": "#ebcb8b",
+                "characters": "#a3be8c",
+                "special_strings": "#ebcb8b",
+                "documentation": "#616e88",
+                "documentation_tags": "#ebcb8b",
+                "labels": "#81a1c1",
+                "exceptions": "#81a1c1",
+                "special_identifiers": "#d08770",
+                "self_references": "#d8dee9",
+                "type_parameters": "#81a1c1",
+                "annotations": "#d08770",
+                "markup_headings": "#88c0d0",
+                "markup_links": "#88c0d0",
+                "markup_code": "#8fbcbb",
+                "markup_emphasis": {
+                    "foreground": "#d8dee9",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#d8dee9",
+                    "bold": true
+                },
+                "diff_added": "#a3be8c",
+                "diff_removed": "#bf616a"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {

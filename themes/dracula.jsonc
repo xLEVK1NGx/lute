@@ -1,6 +1,7 @@
 // Dracula LUTE adaptation. Palette source: https://github.com/dracula/kitty
 // Slightly round corners and thin borders
 // v1 colors.semantic.feedback: "#6272a4"
+// LUTE code-editor syntax roles adapted from Dracula official syntax specification and Vim highlight groups (dracula/spec and dracula/vim).
 {
     "metadata": {
         "name": "Dracula",
@@ -101,6 +102,87 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#ff79c6",
+                "strings": "#f1fa8c",
+                "functions": "#50fa7b",
+                "variables": "#f8f8f2",
+                "types": {
+                    "foreground": "#8be9fd",
+                    "italic": true
+                },
+                "numbers": "#bd93f9",
+                "constants": "#bd93f9",
+                "comments": "#6272a4",
+                "operators": "#ff79c6",
+                "punctuation": "#f8f8f2",
+                "parameters": {
+                    "foreground": "#ffb86c",
+                    "italic": true
+                },
+                "properties": "#f8f8f2",
+                "namespaces": "#8be9fd",
+                "booleans": "#bd93f9",
+                "escapes": "#ff79c6",
+                "tags": "#ff79c6",
+                "preprocessor": "#ff79c6",
+                "builtins": "#8be9fd",
+                "methods": "#50fa7b",
+                "classes": "#8be9fd",
+                "interfaces": {
+                    "foreground": "#8be9fd",
+                    "italic": true
+                },
+                "enums": "#8be9fd",
+                "enum_members": "#bd93f9",
+                "fields": "#f8f8f2",
+                "attributes": "#50fa7b",
+                "decorators": {
+                    "foreground": "#50fa7b",
+                    "italic": true
+                },
+                "macros": "#ff79c6",
+                "imports": "#ff79c6",
+                "modules": "#8be9fd",
+                "regex": "#ff5555",
+                "characters": "#bd93f9",
+                "special_strings": "#ff79c6",
+                "documentation": "#6272a4",
+                "documentation_tags": "#ff79c6",
+                "labels": "#ff79c6",
+                "exceptions": "#ff79c6",
+                "special_identifiers": "#bd93f9",
+                "self_references": {
+                    "foreground": "#bd93f9",
+                    "italic": true
+                },
+                "type_parameters": {
+                    "foreground": "#ffb86c",
+                    "italic": true
+                },
+                "annotations": {
+                    "foreground": "#50fa7b",
+                    "italic": true
+                },
+                "markup_headings": {
+                    "foreground": "#bd93f9",
+                    "bold": true
+                },
+                "markup_links": "#8be9fd",
+                "markup_code": "#50fa7b",
+                "markup_emphasis": {
+                    "foreground": "#f1fa8c",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#ffb86c",
+                    "bold": true
+                },
+                "diff_added": "#50fa7b",
+                "diff_removed": "#ff5555"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {

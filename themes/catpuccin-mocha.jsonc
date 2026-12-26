@@ -1,6 +1,7 @@
 // Catppuccin Mocha palette and Kitty colors: https://github.com/catppuccin/palette
 // MIT license: see lute/licenses/CATPPUCCIN-MIT.txt
 // v1 colors.semantic.feedback: "#bac2de"
+// LUTE code-editor syntax roles adapted from Catppuccin Mocha syntax and Tree-sitter groups (catppuccin/nvim).
 {
     "metadata": {
         "name": "Catppuccin Mocha",
@@ -75,6 +76,66 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#cba6f7",
+                "strings": "#a6e3a1",
+                "functions": "#89b4fa",
+                "variables": "#f2cdcd",
+                "types": "#f9e2af",
+                "numbers": "#fab387",
+                "constants": "#fab387",
+                "comments": "#9399b2",
+                "operators": "#89dceb",
+                "punctuation": "#9399b2",
+                "parameters": "#eba0ac",
+                "properties": "#b4befe",
+                "namespaces": "#f9e2af",
+                "booleans": "#fab387",
+                "escapes": "#f5c2e7",
+                "tags": "#89b4fa",
+                "preprocessor": "#f5c2e7",
+                "builtins": "#fab387",
+                "methods": "#89b4fa",
+                "classes": "#f9e2af",
+                "interfaces": "#f9e2af",
+                "enums": "#f9e2af",
+                "enum_members": "#fab387",
+                "fields": "#b4befe",
+                "attributes": "#fab387",
+                "decorators": "#fab387",
+                "macros": "#f5c2e7",
+                "imports": "#cba6f7",
+                "modules": "#f9e2af",
+                "regex": "#f5c2e7",
+                "characters": "#94e2d5",
+                "special_strings": "#f5c2e7",
+                "documentation": "#9399b2",
+                "documentation_tags": "#f5c2e7",
+                "labels": "#74c7ec",
+                "exceptions": "#cba6f7",
+                "special_identifiers": "#f38ba8",
+                "self_references": "#f38ba8",
+                "type_parameters": "#eba0ac",
+                "annotations": "#fab387",
+                "markup_headings": "#89b4fa",
+                "markup_links": {
+                    "foreground": "#b4befe",
+                    "underline": "single"
+                },
+                "markup_code": "#a6e3a1",
+                "markup_emphasis": {
+                    "foreground": "#f38ba8",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#f38ba8",
+                    "bold": true
+                },
+                "diff_added": "#a6e3a1",
+                "diff_removed": "#f38ba8"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {"foreground": "#1e1e2e"}

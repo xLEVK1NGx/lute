@@ -2,6 +2,7 @@
 // Palette source: https://github.com/morhetz/gruvbox
 // Sharp corners, elegant fonts, tries to look "retro".
 // v1 colors.semantic.feedback: "#928374"
+// LUTE code-editor syntax roles adapted from Gruvbox dark Vim syntax groups (morhetz/gruvbox colors/gruvbox.vim).
 {
     "metadata": {
         "name": "Gruvbox Dark",
@@ -132,6 +133,78 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#fb4934",
+                "strings": "#b8bb26",
+                "functions": {
+                    "foreground": "#b8bb26",
+                    "bold": true
+                },
+                "variables": "#83a598",
+                "types": "#fabd2f",
+                "numbers": "#d3869b",
+                "constants": "#d3869b",
+                "comments": {
+                    "foreground": "#928374",
+                    "italic": true
+                },
+                "operators": "#ebdbb2",
+                "punctuation": "#ebdbb2",
+                "parameters": "#83a598",
+                "properties": "#83a598",
+                "namespaces": "#8ec07c",
+                "booleans": "#d3869b",
+                "escapes": "#fe8019",
+                "tags": "#8ec07c",
+                "preprocessor": "#8ec07c",
+                "builtins": "#fabd2f",
+                "methods": "#b8bb26",
+                "classes": "#fabd2f",
+                "interfaces": "#fabd2f",
+                "enums": "#8ec07c",
+                "enum_members": "#d3869b",
+                "fields": "#83a598",
+                "attributes": "#8ec07c",
+                "decorators": "#8ec07c",
+                "macros": "#8ec07c",
+                "imports": "#8ec07c",
+                "modules": "#8ec07c",
+                "regex": "#fe8019",
+                "characters": "#d3869b",
+                "special_strings": "#fe8019",
+                "documentation": {
+                    "foreground": "#928374",
+                    "italic": true
+                },
+                "documentation_tags": "#fe8019",
+                "labels": "#fb4934",
+                "exceptions": "#fb4934",
+                "special_identifiers": "#fe8019",
+                "self_references": "#83a598",
+                "type_parameters": "#fabd2f",
+                "annotations": "#8ec07c",
+                "markup_headings": {
+                    "foreground": "#b8bb26",
+                    "bold": true
+                },
+                "markup_links": {
+                    "foreground": "#928374",
+                    "underline": "single"
+                },
+                "markup_code": "#8ec07c",
+                "markup_emphasis": {
+                    "foreground": "#a89984",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#ebdbb2",
+                    "bold": true
+                },
+                "diff_added": "#b8bb26",
+                "diff_removed": "#fb4934"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {

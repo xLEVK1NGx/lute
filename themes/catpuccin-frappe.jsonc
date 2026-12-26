@@ -2,6 +2,7 @@
 // Palette: https://github.com/catppuccin/palette
 // Aims for a soft rounded look. Use with an anime landscape wallpaper!!
 // v1 colors.semantic.feedback: "#b5bfe2"
+// LUTE code-editor syntax roles adapted from Catppuccin Frappe syntax and Tree-sitter groups (catppuccin/nvim).
 {
     "metadata": {
         "name": "Catppuccin Frappé",
@@ -106,6 +107,66 @@
         }
     },
     "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": "#ca9ee6",
+                "strings": "#a6d189",
+                "functions": "#8caaee",
+                "variables": "#eebebe",
+                "types": "#e5c890",
+                "numbers": "#ef9f76",
+                "constants": "#ef9f76",
+                "comments": "#949cbb",
+                "operators": "#99d1db",
+                "punctuation": "#949cbb",
+                "parameters": "#ea999c",
+                "properties": "#babbf1",
+                "namespaces": "#e5c890",
+                "booleans": "#ef9f76",
+                "escapes": "#f4b8e4",
+                "tags": "#8caaee",
+                "preprocessor": "#f4b8e4",
+                "builtins": "#ef9f76",
+                "methods": "#8caaee",
+                "classes": "#e5c890",
+                "interfaces": "#e5c890",
+                "enums": "#e5c890",
+                "enum_members": "#ef9f76",
+                "fields": "#babbf1",
+                "attributes": "#ef9f76",
+                "decorators": "#ef9f76",
+                "macros": "#f4b8e4",
+                "imports": "#ca9ee6",
+                "modules": "#e5c890",
+                "regex": "#f4b8e4",
+                "characters": "#81c8be",
+                "special_strings": "#f4b8e4",
+                "documentation": "#949cbb",
+                "documentation_tags": "#f4b8e4",
+                "labels": "#85c1dc",
+                "exceptions": "#ca9ee6",
+                "special_identifiers": "#e78284",
+                "self_references": "#e78284",
+                "type_parameters": "#ea999c",
+                "annotations": "#ef9f76",
+                "markup_headings": "#8caaee",
+                "markup_links": {
+                    "foreground": "#babbf1",
+                    "underline": "single"
+                },
+                "markup_code": "#a6d189",
+                "markup_emphasis": {
+                    "foreground": "#e78284",
+                    "italic": true
+                },
+                "markup_strong": {
+                    "foreground": "#e78284",
+                    "bold": true
+                },
+                "diff_added": "#a6d189",
+                "diff_removed": "#e78284"
+            }
+        },
         "terminal_emulator": {
             "cursor": {
                 "text": {
