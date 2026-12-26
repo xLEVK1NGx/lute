@@ -75,8 +75,9 @@ class GtkPlugin(Plugin):
         return f"rgba({red}, {green}, {blue}, {alpha / 255:.6f})"
 
     def generate_variables(self, theme: Theme) -> None:
-        """ Export named colors without changing GTK or desktop settings. """
-        self.preference = None
+        """ Export named colors and remember the light/dark preference. """
+        scheme = theme.metadata["gtk-color-scheme"]
+        self.preference = {"dark": "prefer-dark", "light": "prefer-light"}.get(scheme)
         self.write_css(theme, overrides=False, allowed=True)
 
     def generate_overrides(self, theme: Theme) -> None:
