@@ -1,7 +1,5 @@
 // Dracula LUTE adaptation. Palette source: https://github.com/dracula/kitty
 // Slightly round corners and thin borders
-// v1 colors.semantic.feedback: "#6272a4"
-// LUTE code-editor syntax roles adapted from Dracula official syntax specification and Vim highlight groups (dracula/spec and dracula/vim).
 {
     "metadata": {
         "name": "Dracula",

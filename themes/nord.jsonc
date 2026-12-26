@@ -1,8 +1,6 @@
 // Nord LUTE adaptation.
 // Palette source: https://github.com/nordtheme/xresources
 // It's just nord
-// v1 colors.semantic.feedback: "#4c566a"
-// LUTE code-editor syntax roles adapted from Nord Vim language base groups and Markdown groups (nordtheme/vim colors/nord.vim).
 {
     "metadata": {
         "name": "Nord",

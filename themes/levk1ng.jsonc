@@ -1,5 +1,5 @@
-// LEVK1NG's theme, adapted from the original LUTE theme for the v2 schema.
-// v1 colors.semantic.feedback: "palette.gray.light"
+// Theme made by LEVK1NG (me!!!1) that aims to look cyberpunk-ish
+// Centered around orange cos that's my fav color <3
 {
     "metadata": {
         "name": "LEVK1NG's theme",
@@ -25,9 +25,9 @@
                 "light": "#ff004e"
             },
             "orange": {
-                "base": "#ff812e",
-                "dark": "#f94e15",
-                "light": "#ff770a"
+                "light": "#ffa342",
+                "base": "#ff7700",
+                "dark": "#e65b00"
             },
             "yellow": {
                 "base": "#e5e34f",
@@ -74,14 +74,14 @@
                 "8": "@theme.colors.palette.gray.base",
                 "9": "@theme.colors.palette.red.light",
                 "10": "@theme.colors.palette.green.light",
-                "11": "@theme.colors.palette.orange.light",
+                "11": "@theme.colors.palette.orange.base", // i set it to orange to use with p10k
                 "12": "@theme.colors.palette.blue.light",
                 "13": "@theme.colors.palette.pink.light",
                 "14": "@theme.colors.palette.cyan.light",
                 "15": "@theme.colors.palette.white.base"
             },
             "foreground": "@theme.colors.palette.gray.light",
-            "background": "@theme.colors.terminal.ansi[0]"
+            "background": "@theme.colors.terminal.ansi[0]" // referencing numbers is weird lowk...
         }
     },
     "geometry": {
@@ -103,7 +103,7 @@
             "family": "CodeNewRoman Nerd Font Propo"
         },
         "title": {
-            "family": "Ndot 57"
+            "family": "Ndot 57" // the led-dot-matrix that Nothing uses. i love it.
         },
         "monospace": {
             "family": "CodeNewRoman Nerd Font"
@@ -132,13 +132,13 @@
         "code_editor": {
             "syntax": {
                 "keywords": "@theme.colors.palette.pink.base",
-                "strings": "@theme.colors.palette.orange.base",
+                "strings": "@theme.colors.palette.green.light",
                 "functions": "@theme.colors.palette.yellow.base",
                 "variables": "@theme.colors.palette.cyan.base",
                 "types": "@theme.colors.palette.cyan.base",
                 "numbers": "@theme.colors.palette.green.base",
                 "constants": "@theme.colors.palette.cyan.base",
-                "comments": "@theme.colors.palette.green.base",
+                "comments": "@theme.colors.palette.gray.light",
                 "operators": "@theme.colors.palette.gray.light",
                 "punctuation": "@theme.colors.palette.gray.light",
                 "parameters": "@theme.colors.palette.cyan.base",

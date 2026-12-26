@@ -1,7 +1,5 @@
 // Solarized Light LUTE adaptation.
 // Palette source: https://ethanschoonover.com/solarized/
-// v1 colors.semantic.feedback: "#93a1a1"
-// LUTE code-editor syntax roles adapted from Solarized Vim basic highlighting groups (altercation/solarized vim-colors-solarized).
 {
     "metadata": {
         "name": "Solarized Light",

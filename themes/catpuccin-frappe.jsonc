@@ -1,8 +1,6 @@
-// LUTE adaptation of Catppuccin Frappe.
+// LUTE version of Catppuccin Frappe.
 // Palette: https://github.com/catppuccin/palette
 // Aims for a soft rounded look. Use with an anime landscape wallpaper!!
-// v1 colors.semantic.feedback: "#b5bfe2"
-// LUTE code-editor syntax roles adapted from Catppuccin Frappe syntax and Tree-sitter groups (catppuccin/nvim).
 {
     "metadata": {
         "name": "Catppuccin Frappé",

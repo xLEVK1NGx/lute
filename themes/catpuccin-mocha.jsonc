@@ -1,7 +1,5 @@
 // Catppuccin Mocha palette and Kitty colors: https://github.com/catppuccin/palette
-// MIT license: see lute/licenses/CATPPUCCIN-MIT.txt
-// v1 colors.semantic.feedback: "#bac2de"
-// LUTE code-editor syntax roles adapted from Catppuccin Mocha syntax and Tree-sitter groups (catppuccin/nvim).
+// MIT license
 {
     "metadata": {
         "name": "Catppuccin Mocha",

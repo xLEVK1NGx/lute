@@ -1,8 +1,6 @@
 // Gruvbox Light LUTE adaptation. 
 // Palette source: https://github.com/morhetz/gruvbox
 // Sharp corners, elegant fonts, tries to look "retro".
-// v1 colors.semantic.feedback: "#928374"
-// LUTE code-editor syntax roles adapted from Gruvbox light Vim syntax groups (morhetz/gruvbox colors/gruvbox.vim).
 {
     "metadata": {
         "name": "Gruvbox Light",

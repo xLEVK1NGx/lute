@@ -1,8 +1,6 @@
 // LUTE adaptation of Catppuccin Latte.
 // Palette: https://github.com/catppuccin/palette
 // Aims for a soft rounded look. Use with an anime landscape wallpaper!!
-// v1 colors.semantic.feedback: "#5c5f77"
-// LUTE code-editor syntax roles adapted from Catppuccin Latte syntax and Tree-sitter groups (catppuccin/nvim).
 {
     "metadata": {
         "name": "Catppuccin Latte",
