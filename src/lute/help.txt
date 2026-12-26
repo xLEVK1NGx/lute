@@ -1,0 +1,12 @@
+
+[heading]lute list [/]
+    [regular]list installed themes (found in .config/lute/themes/) [/]
+
+[heading]lute set \[theme] [/]
+    [regular]load and select the specified theme [/]
+
+[heading]lute darken / lute lighten [/]
+    [regular]make the theme a lighter or darker shade, for supported themes (e.g. Catpuccin ) [/]
+
+[heading]lute dark / lute light [/]
+    [regular]switch the theme to light / dark mode [/]

@@ -1,6 +1,7 @@
 // Gruvbox Light LUTE adaptation. 
 // Palette source: https://github.com/morhetz/gruvbox
 // Sharp corners, elegant fonts, tries to look "retro".
+// v1 colors.semantic.feedback: "#928374"
 {
     "metadata": {
         "name": "Gruvbox Light",
@@ -8,11 +9,11 @@
             "morhetz"
         ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "light",
+        "lute_version": "2.0.0",
         "description": "Gruvbox Light palette adapted for LUTE.",
         "darker_ver": "gruvbox-dark",
-        "darkest_ver": "gruvbox-dark"
+        "darkest_ver": "gruvbox-dark",
+        "gtk-color-scheme": "light"
     },
     "colors": {
         "palette": {
@@ -32,32 +33,11 @@
                 "light": "#3c3836"
             }
         },
-        "UI": {
-            "background": "#fbf1c7",
-            "surface": "#ebdbb2",
-            "foreground": "#3c3836",
-            "accent": "#af3a03",
-            "accent_alt": "#b57614",
-            "selection": "#d5c4a1",
-            "hover": "#ebdbb2",
-            "overlay": "#f2e5bc",
-            "text": {
-                "base": "#3c3836",
-                "muted": "#928374",
-                "disabled": "#928374",
-                "inverse": "#fbf1c7"
-            },
-            "border": {
-                "base": "UI.background",
-                "focused": "palette.yellow.dark"
-            }
-        },
         "semantic": {
             "info": "#076678",
             "warning": "#b57614",
             "error": "#9d0006",
-            "success": "#79740e",
-            "feedback": "#928374"
+            "success": "#79740e"
         },
         "terminal": {
             "background_opacity": 1,
@@ -82,7 +62,6 @@
             "foreground": "#3c3836",
             "background": "#fbf1c7",
             "cursor": "#928374",
-            "cursor_text": "#fbf1c7",
             "selection": {
                 "foreground": "#3c3836",
                 "background": "#928374"
@@ -103,15 +82,50 @@
         "border_width": 2
     },
     "fonts": {
-        "sizes": { "min": 8, "base": 11, "max": 3},
+        "sizes": {
+            "min": "8pt",
+            "base": "11pt",
+            "max": "3pt"
+        },
         "normal": {
             "family": "Adwaita Mono"
         },
         "monospace": {
             "family": "Linux Libertine Mono O"
         },
-	"title": {
-		"family": "Linux Libertine"
-	}
+        "title": {
+            "family": "Linux Libertine"
+        }
     },
+    "UI": {
+        "colors": {
+            "background": "#fbf1c7",
+            "surface": "#ebdbb2",
+            "foreground": "#3c3836",
+            "accent": "#af3a03",
+            "accent_alt": "#b57614",
+            "selection": "#d5c4a1",
+            "hover": "#ebdbb2",
+            "overlay": "#f2e5bc",
+            "text": {
+                "base": "#3c3836",
+                "muted": "#928374",
+                "disabled": "#928374",
+                "inverse": "#fbf1c7"
+            },
+            "border": {
+                "base": "@theme.UI.colors.background",
+                "focused": "@theme.colors.palette.yellow.dark"
+            }
+        }
+    },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {
+                    "foreground": "#fbf1c7"
+                }
+            }
+        }
+    }
 }

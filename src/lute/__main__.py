@@ -1,4 +1,4 @@
-"""Entry point for `python -m lute`."""
+""" Entry point for `python -m lute`. """
 
 from lute.cli import main
 

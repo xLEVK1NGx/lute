@@ -1,6 +1,7 @@
 // Nord LUTE adaptation.
 // Palette source: https://github.com/nordtheme/xresources
 // It's just nord
+// v1 colors.semantic.feedback: "#4c566a"
 {
     "metadata": {
         "name": "Nord",
@@ -8,9 +9,9 @@
             "Sven Greb / Nord"
         ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "dark",
-        "description": "Nord palette adapted for LUTE."
+        "lute_version": "2.0.0",
+        "description": "Nord palette adapted for LUTE.",
+        "gtk-color-scheme": "dark"
     },
     "colors": {
         "palette": {
@@ -30,32 +31,11 @@
                 "light": "#d8dee9"
             }
         },
-        "UI": {
-            "background": "#2e3440",
-            "surface": "#3b4252",
-            "foreground": "#d8dee9",
-            "accent": "#88c0d0",
-            "accent_alt": "#81a1c1",
-            "selection": "#434c5e",
-            "hover": "#3b4252",
-            "overlay": "#434c5e",
-            "text": {
-                "base": "#d8dee9",
-                "muted": "#4c566a",
-                "disabled": "#4c566a",
-                "inverse": "#2e3440"
-            },
-            "border": {
-                "base": "#4c566a",
-                "focused": "#88c0d0"
-            }
-        },
         "semantic": {
             "info": "#81a1c1",
             "warning": "#ebcb8b",
             "error": "#bf616a",
-            "success": "#a3be8c",
-            "feedback": "#4c566a"
+            "success": "#a3be8c"
         },
         "terminal": {
             "background_opacity": 1,
@@ -80,7 +60,6 @@
             "foreground": "#d8dee9",
             "background": "#2e3440",
             "cursor": "#d8dee9",
-            "cursor_text": "#2e3440",
             "selection": {
                 "foreground": "#d8dee9",
                 "background": "#434c5e"
@@ -97,12 +76,54 @@
     "geometry": {
         "corner_shape": "round",
         "corner_radius": 10,
-	"border_width": 3,
-	"gaps": {"inner": 6, "outer": 12}
+        "border_width": 3,
+        "gaps": {
+            "inner": 6,
+            "outer": 12
+        }
     },
     "fonts": {
-        "sizes": { "min": 8, "base": 11, "max": 3},
-	"normal": {"family": "DejaVu Serif"},
-	"monospace": {"family": "DejaVu Sans Mono"},
+        "sizes": {
+            "min": "8pt",
+            "base": "11pt",
+            "max": "3pt"
+        },
+        "normal": {
+            "family": "DejaVu Serif"
+        },
+        "monospace": {
+            "family": "DejaVu Sans Mono"
+        }
+    },
+    "UI": {
+        "colors": {
+            "background": "#2e3440",
+            "surface": "#3b4252",
+            "foreground": "#d8dee9",
+            "accent": "#88c0d0",
+            "accent_alt": "#81a1c1",
+            "selection": "#434c5e",
+            "hover": "#3b4252",
+            "overlay": "#434c5e",
+            "text": {
+                "base": "#d8dee9",
+                "muted": "#4c566a",
+                "disabled": "#4c566a",
+                "inverse": "#2e3440"
+            },
+            "border": {
+                "base": "#4c566a",
+                "focused": "#88c0d0"
+            }
+        }
+    },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {
+                    "foreground": "#2e3440"
+                }
+            }
+        }
     }
 }

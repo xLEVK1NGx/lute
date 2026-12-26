@@ -1,14 +1,15 @@
 import lute.config as config
 from lute.plugins.base import Plugin
-from lute.theme import Theme
+from lute.theme import Theme, ThemeNode
 import subprocess
-from rich import print
+import json
+from lute.rich_config import print
 
 class HyprlandPlugin(Plugin):
     """ Plugin for Hyprland WL compositor """
     display_name = "Hyprland"
     name = "hyprland"
-    version = "1.0.0"
+    version = "2.0.0"
 
     def detect(self) -> bool:
         """ Detects whether the app is installed """
@@ -31,157 +32,179 @@ class HyprlandPlugin(Plugin):
         return False
 
     def generate_variables(self, theme: Theme) -> None:
-        """ Generates the lute variables in the app's supported format, to be
-        imported at the TOP of a config and used as variables """
+        """ Export theme values as Hyprland Lua variables. """
         path = config.xdg_config_home() / "hypr" / "lute-generated.lua"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        geo = theme.geometry
+        ui = theme.UI.colors
+        fx = theme.effects
+        font = theme.fonts
+        app = theme.apps.window_manager
+        decoration = app.window_decoration
+        app_geo = decoration.normal.geometry
+        radius = app_geo.corner_radius if app_geo.corner_radius is not None else geo.corner_radius
+        shape = app_geo.corner_shape if app_geo.corner_shape is not None else geo.corner_shape
+        border_width = app_geo.border_width if app_geo.border_width is not None else geo.border_width
+        gaps_in = app_geo.gaps.inner if app_geo.gaps.inner is not None else geo.gaps.inner
+        gaps_out = app_geo.gaps.outer if app_geo.gaps.outer is not None else geo.gaps.outer
+        values = {
+            "border_focused_light": ui.border.focused.light,
+            "border_focused_base": decoration.focus.border_color,
+            "border_focused_dark": ui.border.focused.dark,
+            "border_inactive_light": ui.border.base.light,
+            "border_inactive_base": decoration.normal.border_color,
+            "border_inactive_dark": ui.border.base.dark,
+            "rounding": 0 if shape == "sharp" else sum(radius) // 4 if radius is not None else None,
+            "rounding_power": 1 if shape == "beveled" else 2 if shape is not None else None,
+            "border_size": border_width,
+            "gaps_in": gaps_in,
+            "gaps_out": sum(gaps_out) // 4 if gaps_out is not None else None,
+            "blur_enabled": fx.blur.window_bg.enabled,
+            "blur_size": max(1, fx.blur.window_bg.size) if fx.blur.window_bg.size is not None else None,
+            "blur_passes": max(1, fx.blur.window_bg.passes) if fx.blur.window_bg.passes is not None else None,
+            "blur_vibrancy": 1 - fx.blur.window_bg.noise if fx.blur.window_bg.noise is not None else None,
+            "blur_popups": fx.blur.wallpaper.enabled,
+            "shadow_enabled": fx.shadows.window_bg.enabled,
+            "shadow_range": fx.shadows.window_bg.range,
+            "shadow_render_power": max(1, int(fx.shadows.window_bg.falloff * 4)) if fx.shadows.window_bg.falloff is not None else None,
+            "shadow_color": fx.shadows.window_bg.color,
+            "active_opacity": fx.opacity.active_window.value,
+            "inactive_opacity": fx.opacity.inactive_windows.value,
+            "font_family": font.normal.family,
+            "splash_font_family": font.title.family,
+        }
+        for color, obj in vars(theme.colors.palette).items():
+            for shade in ("base", "light", "lightest", "dark", "darkest"):
+                values[f"palette_{color}_{shade}"] = getattr(obj, shade, None)
+        def lua(value):
+            if isinstance(value, ThemeNode):
+                value = vars(value)
+            if isinstance(value, dict):
+                return "{" + ", ".join("[" + lua(str(key)) + "] = " + lua(child) for key, child in value.items()) + "}"
+            if isinstance(value, list):
+                return "{" + ", ".join(lua(child) for child in value) + "}"
+            if value is None:
+                return "nil"
+            if isinstance(value, bool):
+                return str(value).lower()
+            if isinstance(value, str):
+                value = value.replace("\\", "\\\\").replace('"', '\\"')
+                value = "".join("\\%03d" % ord(char) if ord(char) < 32 or ord(char) == 127 else char for char in value)
+                return '"' + value + '"'
+            return str(value)
+
         with path.open("w", encoding="utf-8") as lgf:
-            geo = theme.geometry
-            palette = theme.colors.palette
-            ui = theme.colors.UI
-            font = theme.fonts
-            fx = theme.effects
-            # calculation of the 'rounding' field.
-            rounding = False if geo.corner_shape == "sharp" else sum(geo.corner_radius)//4
-            # rounding power calculation for corner shapes
-            rounding_power = 1
-            if geo.corner_shape == "beveled":
-                rounding_power = 1
-            else:
-                rounding_power = 2
-            # list of palette colors with light, base, dark shades
-            palette_dict = {}
-
-            for color, obj in vars(palette).items():
-                for shade, value in vars(obj).items():
-                    palette_dict[f"{color}_{shade}"] = value
-            palette_strs = "\n".join(
-                    f'lute_palette_{name} = "{value}"'
-                    for name, value in palette_dict.items()
-            )
-            # for lists lua uses '{}' instead of '[]' so you have to do
-            # str(value).strip('[]') for every list...       so cool!
-            lgf.write(
-f"""-- AUTO-GENERATED BY LUTE
--- use these values in any config file that's "require()"d by hyprland.lua (recursively)
-
--- colors (UI)
-lute_border_focused_light = "{ui.border.focused.light}"
-lute_border_focused_base = "{ui.border.focused.base}"
-lute_border_focused_dark = "{ui.border.focused.dark}"
-lute_border_inactive_light = "{ui.border.base.light}"
-lute_border_inactive_base = "{ui.border.base.base}"
-lute_border_inactive_dark = "{ui.border.base.dark}"
-
--- bonus color (palette)
-{palette_strs}
-
--- corners
-lute_rounding = {str(rounding).lower()}
-
--- borders
-lute_rounding_power = {rounding_power}
-lute_border_size = {geo.border_width}
-
---gaps
-lute_gaps_in = {{{str(geo.gaps.inner).strip("[]")}}}
-lute_gaps_out = {sum(geo.gaps.outer)//4}
-
--- blur
-lute_blur_enabled = {str(fx.blur.window_bg.enabled).lower()}
-lute_blur_size = {fx.blur.window_bg.size}
-lute_blur_passes = {fx.blur.window_bg.passes}
-lute_blur_vibrancy = {1 - fx.blur.window_bg.noise}
-lute_blur_popups = {str(fx.blur.wallpaper.enabled).lower()}
-
--- shadow
-lute_shadow_enabled = {str(fx.shadows.window_bg.enabled).lower()}
-lute_shadow_range = {fx.shadows.window_bg.range}
-lute_shadow_render_power = {int(fx.shadows.window_bg.falloff*4) if fx.shadows.window_bg.falloff > 0.25 else 1}
-lute_shadow_color = "{fx.shadows.window_bg.color}"
-
--- opacity
-lute_active_opacity = {fx.opacity.active_window.value}
-lute_inactive_opacity = {fx.opacity.inactive_windows.value}
-
--- fonts
-lute_font_family = "{font.normal.family}"
-lute_splash_font_family = "{font.title.family}"
-
-""")
+            lgf.write("-- AUTO-GENERATED BY LUTE\n")
+            data = {name: value for name, value in vars(theme).items() if name != "warnings"}
+            lgf.write("lute = " + lua(data) + "\n")
+            for name, value in values.items():
+                lgf.write(f"lute_{name} = {lua(value)}\n")
 
     def generate_overrides(self, theme: Theme) -> None:
-        """ Generates lute theme-based overrides to import at the BOTTOM of a
-        config """
+        """ Generate Hyprland Lua overrides from the theme. """
         path = config.xdg_config_home() / "hypr" / "lute-generated.lua"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        geo = theme.geometry
+        ui = theme.UI.colors
+        fx = theme.effects
+        font = theme.fonts
+        app = theme.apps.window_manager
+        decoration = app.window_decoration
+        app_geo = decoration.normal.geometry
+        radius = app_geo.corner_radius if app_geo.corner_radius is not None else geo.corner_radius
+        shape = app_geo.corner_shape if app_geo.corner_shape is not None else geo.corner_shape
+        border_width = app_geo.border_width if app_geo.border_width is not None else geo.border_width
+        gaps_in = app_geo.gaps.inner if app_geo.gaps.inner is not None else geo.gaps.inner
+        gaps_out = app_geo.gaps.outer if app_geo.gaps.outer is not None else geo.gaps.outer
+        groups = {
+            "general": {
+                "gaps_in": gaps_in,
+                "gaps_out": sum(gaps_out) // 4 if gaps_out is not None else None,
+                "border_size": border_width,
+            },
+            "decoration": {
+                "rounding": 0 if shape == "sharp" else sum(radius) // 4 if radius is not None else None,
+                "rounding_power": 1 if shape == "beveled" else 2 if shape is not None else None,
+                "active_opacity": fx.opacity.active_window.value,
+                "inactive_opacity": fx.opacity.inactive_windows.value,
+            },
+            "shadow": {
+                "enabled": fx.shadows.window_bg.enabled,
+                "range": fx.shadows.window_bg.range,
+                "render_power": max(1, int(fx.shadows.window_bg.falloff * 4)) if fx.shadows.window_bg.falloff is not None else None,
+                "color": fx.shadows.window_bg.color,
+            },
+            "blur": {
+                "enabled": fx.blur.window_bg.enabled,
+                "size": max(1, fx.blur.window_bg.size) if fx.blur.window_bg.size is not None else None,
+                "passes": max(1, fx.blur.window_bg.passes) if fx.blur.window_bg.passes is not None else None,
+                "vibrancy": 1 - fx.blur.window_bg.noise if fx.blur.window_bg.noise is not None else None,
+                "popups": fx.blur.wallpaper.enabled,
+            },
+            "misc": {"font_family": font.normal.family, "splash_font_family": font.title.family},
+        }
+        applied_fields = config.Config.load().applied_fields
+
+        def allowed(category, subcategory=None):
+            # Per-app permissions override the category defaults, not the theme.
+            base = applied_fields.get("defaults", {}).get(category, False)
+            app = applied_fields.get("per_app", {}).get(self.name, {}).get(category)
+            if isinstance(base, dict):
+                base = base.get(subcategory, base.get("enabled", False))
+            if isinstance(app, dict):
+                return app.get(subcategory, app.get("enabled", base)) is True
+            return (app if isinstance(app, bool) else base) is True
+
+        if not allowed("geometry"):
+            groups["general"] = {}
+            for name in ("rounding", "rounding_power"):
+                groups["decoration"].pop(name)
+        if not allowed("effects", "opacity"):
+            for name in ("active_opacity", "inactive_opacity"):
+                groups["decoration"].pop(name)
+        if not allowed("effects", "shadows"):
+            groups["shadow"] = {}
+        if not allowed("effects", "blur"):
+            groups["blur"] = {}
+        if not allowed("fonts"):
+            groups["misc"] = {}
+        active = decoration.focus.border_color if allowed("colors", "ui") else None
+        inactive = decoration.normal.border_color if allowed("colors", "ui") else None
+
         with path.open("w", encoding="utf-8") as lgf:
-            geo = theme.geometry
-            palette = theme.colors.palette
-            ui = theme.colors.UI
-            font = theme.fonts
-            fx = theme.effects
-            # calculation of the 'roudning' field.
-            rounding = False if geo.corner_shape == "sharp" else sum(geo.corner_radius)//4
-            # rounding power calculation for corner shapes
-            rounding_power = 1
-            if geo.corner_shape == "beveled":
-                roudning_power = 1
-            else:
-                rounding_power = 2
-            palette_dict = {}
-
-            for color, obj in vars(palette).items():
-                if color == "white" or color == "black":
-                    palette_dict[color] = obj
+            lgf.write("-- AUTO-GENERATED BY LUTE\nhl.config({\n")
+            for group in ("general", "decoration", "misc"):
+                has_values = any(value is not None for value in groups[group].values())
+                if group == "general":
+                    has_values = has_values or active is not None or inactive is not None
+                elif group == "decoration":
+                    has_values = has_values or any(value is not None for nested in ("shadow", "blur") for value in groups[nested].values())
+                if not has_values:
                     continue
-                for shade, value in vars(obj).items():
-                    palette_dict[f"{color}_{shade}"] = value
-            palette_strs = "\n".join(
-                    f'lute_palette_{name} = "{value}"'
-                    for name, value in palette_dict.items()
-            )
-            lgf.write(
-f"""-- AUTO-GENERATED BY LUTE
-hl.config({{
-	general = {{
-	
-		gaps_in  = {{{str(geo.gaps.inner).strip("[]")}}},
-		gaps_out = {sum(geo.gaps.outer)//4},
-
-		border_size = {geo.border_width},
-
-		col = {{
-			active_border   = {{ colors = {{ "{ui.border.focused.base}",
-							"{ui.border.focused.dark}"}},
-							angle = 45 }},
-			inactive_border = "{ui.border.base.base}",
-		}},
-	}},
-
-	decoration = {{
-		rounding = {rounding},
-		rounding_power = {rounding_power},
-		active_opacity   = {fx.opacity.active_window.value},
-		inactive_opacity = {fx.opacity.inactive_windows.value},
-		shadow = {{
-			enabled	  = {str(fx.shadows.window_bg.enabled).lower()},
-			range		= {fx.shadows.window_bg.range},
-			render_power = {int(fx.shadows.window_bg.falloff*4) if fx.shadows.window_bg.falloff > 0.25 else 1},
-			color		= "{fx.shadows.window_bg.color}",
-			}},
-		blur = {{
-			enabled = {str(fx.blur.window_bg.enabled).lower()},
-			size	= {fx.blur.window_bg.size},
-			passes	= {fx.blur.window_bg.passes},
-			vibrancy= {1 - fx.blur.window_bg.noise},
-			popups	= {fx.blur.wallpaper.enabled},
-		}},
-	}},
-	misc = {{
-		font_family = "{font.normal.family}",
-		splash_font_family = "{font.title.family}",
-	}}
-}})
-""")
+                lgf.write(f"    {group} = {{\n")
+                for name, value in groups[group].items():
+                    if value is not None:
+                        serialized = "{" + ", ".join(str(part) for part in value) + "}" if isinstance(value, list) else json.dumps(value, ensure_ascii=False)
+                        lgf.write(f"        {name} = {serialized},\n")
+                if group == "general":
+                    if active is not None or inactive is not None:
+                        lgf.write("        col = {\n")
+                        if active is not None:
+                            lgf.write(f"            active_border = {json.dumps(active)},\n")
+                        if inactive is not None:
+                            lgf.write(f"            inactive_border = {json.dumps(inactive)},\n")
+                        lgf.write("        },\n")
+                if group == "decoration":
+                    for nested in ("shadow", "blur"):
+                        if not any(value is not None for value in groups[nested].values()):
+                            continue
+                        lgf.write(f"        {nested} = {{\n")
+                        for name, value in groups[nested].items():
+                            if value is not None:
+                                lgf.write(f"            {name} = {json.dumps(value, ensure_ascii=False)},\n")
+                        lgf.write("        },\n")
+                lgf.write("    },\n")
+            lgf.write("})\n")
 
     def refresh(self, quiet=True) -> None:
         """ Refresh the app to apply the config. Should NEVER close and reopen
@@ -195,6 +218,6 @@ hl.config({{
         """ Display help messages to guide the user to installing the plugin
         for the app """ 
         if ez_mode:
-            print(r"""[default]To plug in hyprland you need to add [yellow]'require("lute-generated")'[/] to the BOTTOM of your hyprland.lua. Any other files [yellow]require()[/]'d afterwards will have access to lute variables from this file.""")
+            print(r"""[regular]To plug in hyprland you need to add [accent]'require("lute-generated")'[/] to the BOTTOM of your hyprland.lua. Any other files [accent]require()[/]'d afterwards will have access to lute variables from this file.""")
         else:
-            print(r"""[default]To plug in hyprland you need to add [yellow]'require("lute-generated")'[/] to the TOP of your hyprland.lua. Any other files [yellow]require()[/]'d afterwards will have access to lute variables from this file.""")
+            print(r"""[regular]To plug in hyprland you need to add [accent]'require("lute-generated")'[/] to the TOP of your hyprland.lua. Any other files [accent]require()[/]'d afterwards will have access to lute variables from this file.""")

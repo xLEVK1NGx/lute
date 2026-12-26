@@ -1,15 +1,40 @@
+// LUTE 2 configuration. Missing permission settings inherit from their category.
 {
-    // Theme filename without the .jsonc extension.
-    "selected_theme": "default",
-
-    // EZ mode is not fully supported yet, don't try it.
+    // No theme is selected on first launch.
+    "selected_theme": null,
     "ez_mode": false,
-
-    // Enable plugins for apps you want LUTE to theme.
-    // Of course, an app that's enabled also needs to be installed.
-    "enabled_plugins": {
-        "kitty": false,
-        "hyprland": false,
-        "quickshell": false
+    // 0: silent; 1: results and errors; 2: warnings; 3: debug.
+    "verbosity": 2,
+    // The lute plugin exports CLI colors, or applies them when ez_mode is on.
+    "plugins": {"kitty": false, "hyprland": false, "quickshell": false, "nvim": false, "lute": false, "vivaldi": false, "gtk": false},
+    "apply": {
+        // Permissions apply to LUTE's changes, not to user-authored consumers
+        // of the variables LUTE exports.
+        "defaults": {
+            "colors": {"enabled": true},
+            "fonts": false,
+            "geometry": false,
+            "effects": {"enabled": false},
+            "icons": {"enabled": false},
+            "cursors": false,
+            "wallpaper": false,
+            "powerline_characters": false
+        },
+        "per_app": {
+            // Example (uncomment to customize Kitty's permissions):
+            // "kitty": {
+            //     "colors": {"enabled": true, "ui": true, "syntax": true, "terminal_ansi": true},
+            //     "fonts": false,
+            //     "geometry": false,
+            //     "effects": {"enabled": false, "blur": false, "glass": false,
+            //                 "opacity": false, "dimming": false, "shadows": false,
+            //                 "pixelate": false, "glow": false, "saturation": false},
+            //     "icons": {"enabled": false, "system": false, "applications": false,
+            //               "files": false, "interface": false},
+            //     "cursors": false,
+            //     "wallpaper": false,
+            //     "powerline_characters": false
+            // }
+        }
     }
 }

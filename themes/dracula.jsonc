@@ -1,5 +1,6 @@
 // Dracula LUTE adaptation. Palette source: https://github.com/dracula/kitty
 // Slightly round corners and thin borders
+// v1 colors.semantic.feedback: "#6272a4"
 {
     "metadata": {
         "name": "Dracula",
@@ -7,9 +8,9 @@
             "Dracula Theme"
         ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "dark",
-        "description": "Dracula palette adapted for LUTE."
+        "lute_version": "2.0.0",
+        "description": "Dracula palette adapted for LUTE.",
+        "gtk-color-scheme": "dark"
     },
     "colors": {
         "palette": {
@@ -29,32 +30,11 @@
                 "light": "#f8f8f2"
             }
         },
-        "UI": {
-            "background": "#282a36",
-            "surface": "#44475a",
-            "foreground": "#f8f8f2",
-            "accent": "#bd93f9",
-            "accent_alt": "#ff79c6",
-            "selection": "#44475a",
-            "hover": "#44475a",
-            "overlay": "#21222c",
-            "text": {
-                "base": "#f8f8f2",
-                "muted": "#6272a4",
-                "disabled": "#6272a4",
-                "inverse": "#282a36"
-            },
-            "border": {
-                "base": "#6272a4",
-                "focused": "#bd93f9"
-            }
-        },
         "semantic": {
             "info": "#bd93f9",
             "warning": "#f1fa8c",
             "error": "#ff5555",
-            "success": "#50fa7b",
-            "feedback": "#6272a4"
+            "success": "#50fa7b"
         },
         "terminal": {
             "background_opacity": 1,
@@ -79,7 +59,6 @@
             "foreground": "#f8f8f2",
             "background": "#282a36",
             "cursor": "#f8f8f2",
-            "cursor_text": "#282a36",
             "selection": {
                 "foreground": "#ffffff",
                 "background": "#44475a"
@@ -96,7 +75,38 @@
     "geometry": {
         "corner_shape": "round",
         "corner_radius": 4,
-	"border_width": 2,
-	"gaps": 4
+        "border_width": 2,
+        "gaps": 4
+    },
+    "UI": {
+        "colors": {
+            "background": "#282a36",
+            "surface": "#44475a",
+            "foreground": "#f8f8f2",
+            "accent": "#bd93f9",
+            "accent_alt": "#ff79c6",
+            "selection": "#44475a",
+            "hover": "#44475a",
+            "overlay": "#21222c",
+            "text": {
+                "base": "#f8f8f2",
+                "muted": "#6272a4",
+                "disabled": "#6272a4",
+                "inverse": "#282a36"
+            },
+            "border": {
+                "base": "#6272a4",
+                "focused": "#bd93f9"
+            }
+        }
+    },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {
+                    "foreground": "#282a36"
+                }
+            }
+        }
     }
 }

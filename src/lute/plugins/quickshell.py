@@ -2,14 +2,14 @@ import lute.config as config
 from lute.theme import ThemeNode, Theme
 from lute.plugins.base import Plugin
 import subprocess
-from rich import print
+from lute.rich_config import print
 import json5 as json
 
 class QuickshellPlugin(Plugin):
     """ Plugin for Quickshell toolkit. """
     display_name = "QuickShell"
     name = "quickshell"
-    version = "1.0.0"
+    version = "2.0.0"
 
     def detect(self) -> bool:
         """ Detects whether the app is installed """
@@ -69,30 +69,33 @@ class QuickshellPlugin(Plugin):
 singleton Lute 1.0 Lute.qml""")
         #Lute/Lute.qml
 
-        def recursive_dict_conversion(value):
+        # QuickShell needs category values, but not app-specific settings.
+        # Build a separate dict so filtering doesn't change the shared theme.
+        def recursive_dict_conversion(value, in_apps=False):
             if isinstance(value, ThemeNode):
                 return {
-                    name: recursive_dict_conversion(child)
+                    name: recursive_dict_conversion(child, in_apps or name == "apps")
                     for name, child in vars(value).items()
+                    if not (in_apps and name == "per_app")
                 }
 
             if isinstance(value, dict):
                 return {
-                    name: recursive_dict_conversion(child)
+                    name: recursive_dict_conversion(child, in_apps or name == "apps")
                     for name, child in value.items()
+                    if not (in_apps and name == "per_app")
                 }
 
             if isinstance(value, list):
-                return [recursive_dict_conversion(child) for child in value]
+                return [recursive_dict_conversion(child, in_apps) for child in value]
 
             return value
-        theme = recursive_dict_conversion(theme)
         theme_data = recursive_dict_conversion(theme)
 
         properties = []
         for name, value in theme_data.items():
             serialized = json.dumps(value, indent=4, ensure_ascii=False)
-            properties.append(f"    readonly property var {name}: ({serialized})")
+            properties.append(f"    readonly property var {'ui' if name == 'UI' else name}: ({serialized})")
         values = "\n".join(properties)
 
         luteqml_path = config.xdg_config_home()/"quickshell"/"Lute"/"Lute.qml"
@@ -123,7 +126,7 @@ QtObject {{
     def generate_overrides(self, theme: Theme) -> None:
         """ Generates lute theme-based overrides to import at the BOTTOM of a
         config """
-        print("[red]EZ mode is not supported for quickshell! (if you use quickshell, you're good enough to use lute variables yourself)")
+        print("[error]EZ mode is not supported for quickshell! (if you use quickshell, you're good enough to use lute variables yourself)")
 
     def refresh(self, quiet=True) -> None:
         """ Refresh the app to apply the config. Should NEVER close and reopen
@@ -145,4 +148,4 @@ QtObject {{
     def help_install(self, ez_mode=False) -> None:
         """ Display help messages to guide the user to installing the plugin
         for the app """ 
-        print("[default]Add `import qs.Lute` in `quickshell/*/shell.qml`, then add a symlink to `quickshell/Lute/` next to `shell.qml`")
+        print("[regular]Add `import qs.Lute` in `quickshell/*/shell.qml`, then add a symlink to `quickshell/Lute/` next to `shell.qml`")

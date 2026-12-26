@@ -1,6 +1,7 @@
 // Solarized Dark LUTE adaptation. 
 // Palette source: https://ethanschoonover.com/solarized/
 // Sharp corners idk
+// v1 colors.semantic.feedback: "#586e75"
 {
     "metadata": {
         "name": "Solarized Dark",
@@ -8,11 +9,11 @@
             "Ethan Schoonover"
         ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "dark",
+        "lute_version": "2.0.0",
         "description": "Solarized Dark palette adapted for LUTE.",
         "lighter_ver": "solarized-light",
-        "lightest_ver": "solarized-light"
+        "lightest_ver": "solarized-light",
+        "gtk-color-scheme": "dark"
     },
     "colors": {
         "palette": {
@@ -32,32 +33,11 @@
                 "light": "#839496"
             }
         },
-        "UI": {
-            "background": "#002b36",
-            "surface": "#073642",
-            "foreground": "#839496",
-            "accent": "#268bd2",
-            "accent_alt": "#2aa198",
-            "selection": "#073642",
-            "hover": "#073642",
-            "overlay": "#073642",
-            "text": {
-                "base": "#839496",
-                "muted": "#586e75",
-                "disabled": "#586e75",
-                "inverse": "#002b36"
-            },
-            "border": {
-                "base": "#586e75",
-                "focused": "#268bd2"
-            }
-        },
         "semantic": {
             "info": "#268bd2",
             "warning": "#b58900",
             "error": "#dc322f",
-            "success": "#859900",
-            "feedback": "#586e75"
+            "success": "#859900"
         },
         "terminal": {
             "background_opacity": 1,
@@ -82,7 +62,6 @@
             "foreground": "#839496",
             "background": "#002b36",
             "cursor": "#839496",
-            "cursor_text": "#002b36",
             "selection": {
                 "foreground": "#839496",
                 "background": "#073642"
@@ -99,15 +78,54 @@
     "geometry": {
         "corner_shape": "sharp",
         "corner_radius": 2,
-	"border_width": 3, 
-	"gaps": 20
+        "border_width": 3,
+        "gaps": 20
     },
     "fonts": {
-        "sizes": { "min": 8, "base": 11, "max": 3},
-	"normal": {"family": "Noto Serif"},
-	"monospace": {"family": "DejaVu Sans Mono"},
-	"title": {
-		"family": "Linux Libertine"
-	}
+        "sizes": {
+            "min": "8pt",
+            "base": "11pt",
+            "max": "3pt"
+        },
+        "normal": {
+            "family": "Noto Serif"
+        },
+        "monospace": {
+            "family": "DejaVu Sans Mono"
+        },
+        "title": {
+            "family": "Linux Libertine"
+        }
+    },
+    "UI": {
+        "colors": {
+            "background": "#002b36",
+            "surface": "#073642",
+            "foreground": "#839496",
+            "accent": "#268bd2",
+            "accent_alt": "#2aa198",
+            "selection": "#073642",
+            "hover": "#073642",
+            "overlay": "#073642",
+            "text": {
+                "base": "#839496",
+                "muted": "#586e75",
+                "disabled": "#586e75",
+                "inverse": "#002b36"
+            },
+            "border": {
+                "base": "#586e75",
+                "focused": "#268bd2"
+            }
+        }
+    },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {
+                    "foreground": "#002b36"
+                }
+            }
+        }
     }
 }

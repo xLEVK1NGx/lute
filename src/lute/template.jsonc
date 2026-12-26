@@ -1,6 +1,7 @@
-// LUTE theme template — all values are intentionally empty placeholders.
-// Replace each "" with a value of the correct type; this template is NOT valid as a theme yet.
-// Remove optional fields you do not want to set. Never use null.
+// OLD LUTE theme template: this has not been updated to the v2 schema.
+// Don't use it as a v2 theme yet; some fields have moved or been removed.
+// For now, see theme.schema.json and the bundled themes for v2 fields.
+// The empty strings below are placeholders, not valid values.
 // Variant colors may instead be a single hex color or color reference.
 // Radius, gaps, side values and spacing scales also accept shorthand forms.
 // Lists of four sides use clockwise order; effect scopes inherit from their default.

@@ -1,38 +1,58 @@
 import sys
-from warnings import filterwarnings, resetwarnings
 from pathlib import Path
 import importlib
 import inspect
 import pkgutil
-from rich import print
+from time import perf_counter
+from lute.rich_config import print
 from lute.config import Config
 from lute.plugins.base import Plugin
 from lute.theme import *
 import lute.plugins
 import os
-import subprocess
 
 config = 0
-active_plugins = []
 
 def main():
     global config
-    config_path = Path()
-    themes_path = config_path / "themes"
-    config = Config.load()
+    try:
+        config = Config.load()
+    except (OSError, ValueError) as error:
+        # Even an invalid config can request silent output.
+        verbosity = 2
+        try:
+            loaded = lute.config.load_config()
+            level = loaded.get("verbosity", 2) if isinstance(loaded, dict) else 2
+            if type(level) is int and 0 <= level <= 3:
+                verbosity = level
+        except (OSError, ValueError):
+            try:
+                text = lute.config.CONFIG_FILE.read_text(encoding="utf-8")
+                for line in text.splitlines():
+                    key, separator, value = line.partition(":")
+                    if separator and key.strip().strip("\"'") == "verbosity":
+                        if value.split(",", 1)[0].split("}", 1)[0].strip() == "0":
+                            verbosity = 0
+            except OSError:
+                pass
+        if verbosity >= 1:
+            print(f"[error]Config error: {error}")
+        sys.exit(5)
 
-    active_plugins = None
+    # LUTE's own plugin restores generated CLI styles when overrides are enabled.
+    from lute.plugins.lute import LutePlugin
+    LutePlugin().load_styles(config)
 
-    # actual cli
     argv = sys.argv
     argc = len(argv)
-    # 'lute list' to list all available/installed themes
     if argc == 1:
-        print("type [green]'lute help'[/green] for help")
+        if config.verbosity >= 1:
+            print("type [heading]'lute help'[/heading] for help")
         return
 
     elif argv[1] == "help":
-        lute_help()
+        if config.verbosity >= 1:
+            print(Path(__file__).with_name("help.txt").read_text(encoding="utf-8"))
         return
 
     elif ((argc == 2 and argv[1] == "list")     or
@@ -45,7 +65,7 @@ def main():
     elif argv[1] == "set":
         if argc == 3:
             lute_set(argv[2], verbose=True)
-        else:
+        elif config.verbosity >= 1:
             print("Usage: `lute set theme-name`, without the .jsonc file extension")
 
     elif argv[1] == "lighten":
@@ -60,77 +80,78 @@ def main():
     elif argc == 2 and argv[1] == "commands":
         lute_commands()
 
-def lute_help():
-    """Explain the program's purpose and list commands."""
-    print(r"""
-[green]lute list [/]
-    [default]list installed themes (found in .config/lute/themes/) [/]
 
-[green]lute set \[theme] [/]
-    [default]load the specified theme or set it to be the light-mode / dark-mode theme by default [/]
+def display_warnings(theme):
+    """ Display each theme warning once, at warning verbosity or higher. """
+    if config.verbosity < 2:
+        return
+    shown = set()
+    for warning in theme.warnings:
+        if warning not in shown:
+            shown.add(warning)
+            print("[warning]Warning:[/] " + warning.replace("[", r"\["))
 
-[green]lute darken / lute lighten [/]
-    [default]make the theme a lighter or darker shade, for supported themes (e.g. Catpuccin ) [/]
 
-[green]lute dark / lute light [/]
-    [default]switch the theme to light / dark mode [/]
-""")
+def load_theme(theme_name=None, selected_file=False):
+    """ Use the theme parser without letting its output bypass verbosity. """
+    if selected_file and not config.selected_theme:
+        if config.verbosity >= 1:
+            print("[error]No theme is selected!")
+        sys.exit(1)
+    # Keep any loader output quiet at levels 0 and 1, including direct prints.
+    stdout, stderr = sys.stdout, sys.stderr
+    quiet = open(os.devnull, "w") if config.verbosity < 2 else None
+    error = None
+    try:
+        if quiet:
+            sys.stdout = sys.stderr = quiet
+        theme = Theme.load_file() if selected_file else Theme.load_full(theme_name)
+    except (Exception, SystemExit) as caught:
+        error = caught
+    finally:
+        sys.stdout, sys.stderr = stdout, stderr
+        if quiet:
+            quiet.close()
+    if config.verbosity >= 3:
+        for message in debug_info:
+            print("[debug]Debug:[/] " + message.replace("[", r"\["))
+    if error is not None:
+        if config.verbosity >= 1:
+            print(f"[error]Couldn't load theme: {error}")
+        sys.exit(1)
+    if selected_file:
+        display_warnings(theme)
+    return theme
 
-    future = r"""
-[green]lute refresh \[app] [/]
-    [default]refresh all lute-supported apps to apply theme. The [app] argument refreshes a specific app, e.g. hyprland. [/]
-[green]lute apps [/]
-    [default]list all apps supported by lute, and whether they are installed and plugged in [/]
-
-[green]lute plug \[app] [/]
-    [default]help with "plugging-in" an app [/]
-
-[green]lute config [/]
-    [default]change lute's own settings [/]
-
-[green]lute new [/]
-    [default]start the theme creation wizard to create your own theme (very basic. advanced themes require manual tinkering with the jsonc file.) [/]
-
-[green]lute install \[theme / url] [/]
-    [default]if given a theme name, will try to find a theme with this name in LUTE's official repo and install it.
-    if given a url, will install the theme from there. (warning: file MUST be prefixed with 'lute-', for example 'lute-nord.jsonc') [/] """
 
 def lute_list_themes(want_return = False, autocompletion = False):
-    """List installed themes. """
+    """ List installed themes. """
     # TODO: basic info about them in a table with:
     # Name, Description, Main Color, Tags
-    lute.theme.ensure_themes_path(config)
-    result = subprocess.run(f"ls {config.themes_dir} | awk -F '.jsonc' '{{print $1}}'", 
-                            shell=True, 
-                            capture_output=True, 
-                            text=True, 
-                            check=True)
-    lst = result.stdout.splitlines()
+    lst = sorted(path.stem for path in config.themes_dir.glob("*.jsonc") if path.is_file())
 
     if want_return:
         return lst
-
-    elif autocompletion:
-        for el in lst:
-            print("[default]" + el + "[/]")
-
-    else:
-        print("[green]=== INSTALLED THEMES ===")
-        for el in lst:
-            print("[default]" + el + "[/]")
+    if config.verbosity == 0:
+        return
+    if not autocompletion:
+        print("[heading]=== INSTALLED THEMES ===")
+    for el in lst:
+        print("[regular]" + el + "[/]")
 
 
 def lute_set(theme_name, verbose=False):
-    """Set theme to theme_name.jsonc. """
+    """ Set theme to theme_name.jsonc. """
     global config
     if theme_name in lute_list_themes(want_return=True, autocompletion=True):
-        print(r"Loading [yellow]" + theme_name + r".jsonc[default]...")
+        if config.verbosity >= 3:
+            print(r"Loading [accent]" + theme_name + r".jsonc[regular]...")
     else:
-        if verbose:
-            print(r"[red]You don't have this theme installed!")
+        if config.verbosity >= 1:
+            print(r"[error]You don't have this theme installed!")
         sys.exit(1)
 
-    theme = Theme.load_full(theme_name)
+    theme = load_theme(theme_name)
 
     plugin_classes = []
 
@@ -149,24 +170,55 @@ def lute_set(theme_name, verbose=False):
     plugins = [plugin_class() for plugin_class in plugin_classes]
 
     for plugin in plugins:
-        if not config.enabled_plugins.get(plugin.name, False):
-            print(f"[red]{plugin.display_name} is turned off in config.")
+        if plugin.name not in config.enabled_plugins:
+            if config.verbosity >= 3:
+                print(f"[notice]{plugin.display_name} is turned off in config.")
             continue
-        if not plugin.detect(): 
-            print(f"[red]{plugin.display_name} is not installed!")
-            continue
-        if not plugin.is_plugged_in():
-            plugin.help_install(ez_mode=config.ez_mode)
+        # Existing plugins print directly too. Keep those messages quiet at
+        # levels 0 and 1; they remain responsible for their own subprocesses.
+        stdout, stderr = sys.stdout, sys.stderr
+        quiet = open(os.devnull, "w") if config.verbosity < 2 else None
+        error = None
+        start = perf_counter()
+        try:
+            if quiet:
+                sys.stdout = sys.stderr = quiet
+            if not plugin.detect():
+                if config.verbosity >= 3:
+                    print(f"[notice]{plugin.display_name} is not installed!")
+                continue
+            if not plugin.is_plugged_in():
+                plugin.help_install(ez_mode=config.ez_mode)
 
-        if config.ez_mode:
-            if verbose: print(f"[default]Generating ez overrides for [yellow]{plugin.display_name}[/]...")
-            plugin.generate_overrides(theme)
-        else:
-            if verbose: print(f"[default]Generating values for [yellow]{plugin.display_name}[/]...")
-            plugin.generate_variables(theme)
-        plugin.refresh()
-    config.select_theme(theme_name)
-    print(r"[default]Done!~ [green]" + theme.metadata.name + r"[default] loaded successfully! :3")
+            if config.ez_mode:
+                if verbose and config.verbosity >= 3: print(f"[regular]Generating ez overrides for [accent]{plugin.display_name}[/]...")
+                plugin.generate_overrides(theme)
+            else:
+                if verbose and config.verbosity >= 3: print(f"[regular]Generating values for [accent]{plugin.display_name}[/]...")
+                plugin.generate_variables(theme)
+            plugin.refresh()
+        except (Exception, SystemExit) as caught:
+            error = caught
+        finally:
+            sys.stdout, sys.stderr = stdout, stderr
+            if quiet:
+                quiet.close()
+            if config.verbosity >= 3:
+                print(f"[debug]Debug:[/] {plugin.display_name} plugin took {perf_counter() - start:.3f} seconds")
+        if error is not None:
+            display_warnings(theme)
+            if config.verbosity >= 1:
+                print(f"[error]{plugin.display_name} plugin error: {error}")
+            sys.exit(1)
+    display_warnings(theme)
+    try:
+        config.select_theme(theme_name)
+    except (OSError, ValueError) as error:
+        if config.verbosity >= 1:
+            print(f"[error]Couldn't save selected theme: {error}")
+        sys.exit(1)
+    if config.verbosity >= 1:
+        print(r"[regular]Done!~ [success]" + theme.metadata.name + r"[regular] loaded successfully! :3")
 
 def lute_darken():
     """Change the variant of the theme to its darker version (indicated
@@ -174,12 +226,15 @@ def lute_darken():
     have a binary dark/light system, but some (like Catppuccin or my own
     theme later) can have more levels.
     """
-    theme = Theme.load_file()
+    theme = load_theme(selected_file=True)
     try:
         theme_to_load = theme.metadata.darker_ver
+        if theme_to_load is None:
+            raise AttributeError
         lute_set(theme_to_load)
     except AttributeError:
-        print("[red]This theme has no darker ver!")
+        if config.verbosity >= 1:
+            print("[error]This theme has no darker ver!")
 
 def lute_lighten():
     """Change the variant of the theme to its lighter version (indicated
@@ -187,30 +242,39 @@ def lute_lighten():
     have a binary dark/light system, but some (like Catppuccin or my own
     theme later) can have more levels.
     """
-    theme = Theme.load_file()
+    theme = load_theme(selected_file=True)
     try:
         theme_to_load = theme.metadata.lighter_ver
+        if theme_to_load is None:
+            raise AttributeError
         lute_set(theme_to_load)
     except AttributeError:
-        print("[red]This theme has no lighter ver!")
+        if config.verbosity >= 1:
+            print("[error]This theme has no lighter ver!")
 
 def lute_dark():
-    """Switch the theme to its darkest variant."""
-    theme = Theme.load_file()
+    """ Switch the theme to its darkest variant. """
+    theme = load_theme(selected_file=True)
     try:
         theme_to_load = theme.metadata.darkest_ver
+        if theme_to_load is None:
+            raise AttributeError
         lute_set(theme_to_load)
     except AttributeError:
-        print("[red]This theme has no dark ver!")
+        if config.verbosity >= 1:
+            print("[error]This theme has no dark ver!")
 
 def lute_light():
-    """Switch the theme to its lightest variant."""
-    theme = Theme.load_file()
+    """ Switch the theme to its lightest variant. """
+    theme = load_theme(selected_file=True)
     try:
         theme_to_load = theme.metadata.lightest_ver
+        if theme_to_load is None:
+            raise AttributeError
         lute_set(theme_to_load)
     except AttributeError:
-        print("[red]This theme has no light ver!")
+        if config.verbosity >= 1:
+            print("[error]This theme has no light ver!")
 
 def lute_refresh(app=None):
     """Relaunch "refresh"-type commands, like `hyprctl reload`.
@@ -281,7 +345,8 @@ def lute_install(theme_or_url):
 
 def lute_commands():
     """ list available commands for tab completion """
-    print("""
+    if config.verbosity >= 1:
+        print("""
 list
 set
 darken

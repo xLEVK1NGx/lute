@@ -1,6 +1,7 @@
 // LUTE adaptation of Catppuccin Latte.
 // Palette: https://github.com/catppuccin/palette
 // Aims for a soft rounded look. Use with an anime landscape wallpaper!!
+// v1 colors.semantic.feedback: "#5c5f77"
 {
     "metadata": {
         "name": "Catppuccin Latte",
@@ -8,11 +9,11 @@
             "Catppuccin Org"
         ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "light",
+        "lute_version": "2.0.0",
         "description": "Catppuccin Latte flavor adapted for LUTE.",
         "darker_ver": "catpuccin-frappe",
-        "darkest_ver": "catpuccin-mocha"
+        "darkest_ver": "catpuccin-mocha",
+        "gtk-color-scheme": "light"
     },
     "colors": {
         "palette": {
@@ -32,32 +33,11 @@
             "purple": "#8839ef",
             "pink": "#ea76cb"
         },
-        "UI": {
-            "background": "#eff1f5",
-            "surface": "#ccd0da",
-            "foreground": "#4c4f69",
-            "accent": "palette.purple",
-            "accent_alt": "#7287fd",
-            "selection": "#dc8a78",
-            "hover": "#bcc0cc",
-            "overlay": "#e6e9ef",
-            "text": {
-                "base": "#4c4f69",
-                "muted": "#6c6f85",
-                "disabled": "#9ca0b0",
-                "inverse": "#eff1f5"
-            },
-            "border": {
-                "base": "#9ca0b0",
-                "focused": "#7287fd"
-            }
-        },
         "semantic": {
-            "info": "palette.blue.base",
-            "warning": "palette.yellow.base",
-            "error": "palette.red.base",
-            "success": "palette.green.base",
-            "feedback": "#5c5f77"
+            "info": "@theme.colors.palette.blue.base",
+            "warning": "@theme.colors.palette.yellow.base",
+            "error": "@theme.colors.palette.red.base",
+            "success": "@theme.colors.palette.green.base"
         },
         "terminal": {
             "background_opacity": 0.75,
@@ -82,7 +62,6 @@
             "foreground": "#4c4f69",
             "background": "#eff1f5",
             "cursor": "#dc8a78",
-            "cursor_text": "#eff1f5",
             "selection": {
                 "background": "#dc8a78",
                 "foreground": "#eff1f5"
@@ -99,7 +78,38 @@
     "geometry": {
         "corner_shape": "round",
         "corner_radius": 12,
-	"gaps": 8,
-	"border_width": 3
+        "gaps": 8,
+        "border_width": 3
+    },
+    "UI": {
+        "colors": {
+            "background": "#eff1f5",
+            "surface": "#ccd0da",
+            "foreground": "#4c4f69",
+            "accent": "@theme.colors.palette.purple",
+            "accent_alt": "#7287fd",
+            "selection": "#dc8a78",
+            "hover": "#bcc0cc",
+            "overlay": "#e6e9ef",
+            "text": {
+                "base": "#4c4f69",
+                "muted": "#6c6f85",
+                "disabled": "#9ca0b0",
+                "inverse": "#eff1f5"
+            },
+            "border": {
+                "base": "#9ca0b0",
+                "focused": "#7287fd"
+            }
+        }
+    },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {
+                    "foreground": "#eff1f5"
+                }
+            }
+        }
     }
 }

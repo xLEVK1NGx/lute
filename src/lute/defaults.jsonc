@@ -1,130 +1,398 @@
-// Bundled defaults. Themes and user layers override these values.
-// Effect scopes are intentionally empty: post-merge normalization fills them
-// from the corresponding default, without masking theme-specific defaults.
-// Metadata is omitted: it belongs to the selected theme, not global defaults.
-// Most defaults are intentionally basic; optional shadow falloff is 0.
+// Basic bundled defaults for LUTE v2.
+// Palette seeds are VS Code Dark+ and Breeze Dark inspired; theme layers override them.
+// Other color defaults reference the palette so theme colors can propagate.
 {
     "colors": {
         "palette": {
-            "black": "#000000",
-            "white": "#ffffff",
-            "gray": "#808080",
-            "red": "#ff0000",
-            "orange": "#ff8000",
-            "yellow": "#ffff00",
-            "green": "#00ff00",
-            "cyan": "#00ffff",
-            "blue": "#0000ff",
-            "purple": "#800080",
-            "pink": "#ff00ff"
+            "black": "#232629",
+            "white": "#eff0f1",
+            "gray": "#4d4d4d",
+            "red": "#f44747",
+            "orange": "#ce9178",
+            "yellow": "#dcdcaa",
+            "green": "#6a9955",
+            "cyan": "#4ec9b0",
+            "blue": "#3daee9",
+            "purple": "#b4a0d8",
+            "pink": "#c586c0"
         },
-        "UI": {
-            "background": "palette.black",
-            "surface": "palette.gray.dark",
-            "foreground": "palette.white",
-            "accent": "palette.orange",
-            "accent_alt": "palette.orange.dark",
-            "selection": "palette.orange",
-            "hover": "palette.gray",
-            "overlay": "palette.black",
-            "text": {
-                "base": "UI.foreground",
-                "muted": "palette.gray",
-                "disabled": "palette.gray.dark",
-                "inverse": "UI.background"
-            },
-            "border": {
-                "base": "palette.gray.dark",
-                "focused": "UI.accent"
-            }
+        "color_generation": {
+            "shade_strength": 0.05
         },
         "semantic": {
-            "info": "palette.blue.base",
-            "warning": "palette.yellow.base",
-            "error": "palette.red.base",
-            "success": "palette.green.base",
-            "feedback": "palette.gray.light"
+            "success": "@theme.colors.palette.green",
+            "warning": "@theme.colors.palette.yellow",
+            "error": "@theme.colors.palette.red",
+            "info": "@theme.colors.palette.blue"
         },
         "terminal": {
-            "background_opacity": 1,
-            "ansi": {
-                "0": "palette.black",
-                "1": "palette.red.base",
-                "2": "palette.green.base",
-                "3": "palette.yellow.base",
-                "4": "palette.blue.base",
-                "5": "palette.pink.base",
-                "6": "palette.cyan.base",
-                "7": "palette.gray.light",
-                "8": "palette.gray.base",
-                "9": "palette.red.light",
-                "10": "palette.green.light",
-                "11": "palette.yellow.light",
-                "12": "palette.blue.light",
-                "13": "palette.pink.light",
-                "14": "palette.cyan.light",
-                "15": "palette.white"
-            },
-            "foreground": "UI.foreground.base",
-            "background": "UI.background.base",
-            "cursor": "UI.foreground.base",
-            "cursor_text": "UI.background.base",
-            "url": "UI.accent.base",
-            "selection": {
-                "background": "UI.selection.base",
-                "foreground": "UI.background.base"
-            },
-            "tabs": {
-                "active_background": "UI.accent.base",
-                "active_foreground": "UI.background.base",
-                "inactive_background": "UI.surface.base",
-                "inactive_foreground": "UI.foreground.base"
-            }
+            "background": "@theme.colors.palette.black.base",
+            "foreground": "@theme.colors.palette.white.base",
+            "background_opacity": 1.0
         }
     },
     "geometry": {
         "corner_shape": "sharp",
         "corner_radius": 0,
         "border_width": 0,
-        "gaps": 0
-    },
-    "spacing": {
-        "padding": {
-            "sm": 0,
-            "md": 0,
-            "lg": 0
-        },
-        "margin": {
-            "sm": 0,
-            "md": 0,
-            "lg": 0
+        "gaps": {
+            "inner": 0,
+            "outer": 0
         }
     },
     "fonts": {
         "sizes": {
-            "min": 10,
-            "base": 12,
-            "max": 18
-        },
-        "normal": {
-            "family": "sans-serif",
-            "style": "normal"
-        },
-        "serif": {
-            "family": "serif",
-            "style": "normal"
-        },
-        "monospace": {
-            "family": "monospace",
-            "style": "normal"
-        },
-        "title": {
-            "family": "sans-serif",
-            "style": "normal"
-        },
-        "small": {
-            "family": "sans-serif",
-            "style": "normal"
+            "min": "10pt",
+            "base": "12pt",
+            "max": "16pt"
+        }
+    },
+    "UI": {
+        "colors": {
+            "background": "@theme.colors.palette.black",
+            "foreground": "@theme.colors.palette.white",
+            "accent": "@theme.colors.palette.blue",
+            "accent_alt": "@theme.colors.palette.cyan",
+            "surface": "@theme.colors.palette.gray.dark",
+            "selection": "@theme.colors.palette.blue",
+            "hover": "@theme.colors.palette.gray.base",
+            "overlay": "@theme.colors.palette.gray.darkest",
+            "border": {
+                "base": "@theme.colors.palette.gray.base",
+                "focused": "@theme.colors.palette.blue"
+            },
+            "text": {
+                "base": "@theme.colors.palette.white.base",
+                "muted": "@theme.colors.palette.gray.lightest",
+                "disabled": "@theme.colors.palette.gray.light",
+                "inverse": "@theme.colors.palette.black.base"
+            }
+        }
+    },
+    "apps": {
+        "code_editor": {
+            "syntax": {
+                "keywords": {
+                    "foreground": "@theme.colors.palette.pink.base"
+                },
+                "strings": {
+                    "foreground": "@theme.colors.palette.orange.base"
+                },
+                "functions": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "variables": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "types": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "numbers": {
+                    "foreground": "@theme.colors.palette.green.base"
+                },
+                "constants": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "comments": {
+                    "foreground": "@theme.colors.palette.green.base"
+                },
+                "operators": {
+                    "foreground": "@theme.colors.palette.white.base"
+                },
+                "punctuation": {
+                    "foreground": "@theme.colors.palette.white.base"
+                },
+                "parameters": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "properties": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "namespaces": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "booleans": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "escapes": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "tags": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "preprocessor": {
+                    "foreground": "@theme.colors.palette.pink.base"
+                },
+                "builtins": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "methods": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "classes": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "interfaces": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "enums": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "enum_members": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "fields": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "attributes": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "decorators": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "macros": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "imports": {
+                    "foreground": "@theme.colors.palette.pink.base"
+                },
+                "modules": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "regex": {
+                    "foreground": "@theme.colors.palette.red.base"
+                },
+                "characters": {
+                    "foreground": "@theme.colors.palette.orange.base"
+                },
+                "special_strings": {
+                    "foreground": "@theme.colors.palette.orange.base"
+                },
+                "documentation": {
+                    "foreground": "@theme.colors.palette.green.base"
+                },
+                "documentation_tags": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "labels": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "exceptions": {
+                    "foreground": "@theme.colors.palette.pink.base"
+                },
+                "special_identifiers": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "self_references": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "type_parameters": {
+                    "foreground": "@theme.colors.palette.cyan.base"
+                },
+                "annotations": {
+                    "foreground": "@theme.colors.palette.yellow.base"
+                },
+                "markup_headings": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "markup_links": {
+                    "foreground": "@theme.colors.palette.blue.base"
+                },
+                "markup_code": {
+                    "foreground": "@theme.colors.palette.orange.base"
+                },
+                "markup_emphasis": {
+                    "foreground": "@theme.colors.palette.white.base"
+                },
+                "markup_strong": {
+                    "foreground": "@theme.colors.palette.white.base"
+                },
+                "diff_added": {
+                    "foreground": "@theme.colors.palette.green.base"
+                },
+                "diff_removed": {
+                    "foreground": "@theme.colors.palette.red.base"
+                }
+            },
+            "interface": {
+                "editor": {
+                    "background": {
+                        "foreground": "@theme.UI.colors.background.base"
+                    },
+                    "foreground": {
+                        "foreground": "@theme.UI.colors.foreground.base"
+                    },
+                    "current_line": {
+                        "foreground": "@theme.UI.colors.surface.base"
+                    },
+                    "selection": {
+                        "foreground": "@theme.UI.colors.selection.base"
+                    },
+                    "line_number": {
+                        "foreground": "@theme.UI.colors.text.muted"
+                    },
+                    "active_line_number": {
+                        "foreground": "@theme.UI.colors.foreground.base"
+                    },
+                    "signs": {
+                        "foreground": "@theme.UI.colors.foreground.base"
+                    },
+                    "cursor": {
+                        "foreground": "@theme.UI.colors.accent.base"
+                    },
+                    "cursor_text": {
+                        "foreground": "@theme.UI.colors.text.inverse"
+                    },
+                    "cursor_line": {
+                        "foreground": "@theme.UI.colors.surface.base"
+                    },
+                    "indent": {
+                        "foreground": "@theme.UI.colors.border.base.base"
+                    },
+                    "active_indent": {
+                        "foreground": "@theme.UI.colors.text.muted"
+                    },
+                    "ruler": {
+                        "foreground": "@theme.UI.colors.border.base.base"
+                    },
+                    "whitespace": {
+                        "foreground": "@theme.UI.colors.text.disabled"
+                    },
+                    "match": {
+                        "foreground": "@theme.UI.colors.text.inverse",
+                        "background": "@theme.UI.colors.accent.base"
+                    },
+                    "current_match": {
+                        "foreground": "@theme.UI.colors.text.inverse",
+                        "background": "@theme.UI.colors.accent_alt.base"
+                    },
+                    "matching": {
+                        "foreground": "@theme.UI.colors.accent.base"
+                    },
+                    "mismatched": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "popup": {
+                        "foreground": "@theme.UI.colors.surface.base"
+                    },
+                    "item": {
+                        "foreground": "@theme.UI.colors.foreground.base",
+                        "background": "@theme.UI.colors.surface.base"
+                    },
+                    "selected_item": {
+                        "foreground": "@theme.UI.colors.text.inverse",
+                        "background": "@theme.UI.colors.selection.base"
+                    },
+                    "matched_text": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    },
+                    "active": {
+                        "foreground": "@theme.UI.colors.foreground.base"
+                    },
+                    "inactive": {
+                        "foreground": "@theme.UI.colors.text.muted"
+                    },
+                    "modified": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    },
+                    "border": {
+                        "foreground": "@theme.UI.colors.border.base.base"
+                    }
+                }
+            },
+            "diagnostics": {
+                "error": {
+                    "message": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "underline": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "sign": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    }
+                },
+                "warning": {
+                    "message": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    },
+                    "underline": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    },
+                    "sign": {
+                        "foreground": "@theme.colors.palette.yellow.base"
+                    }
+                },
+                "info": {
+                    "message": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    },
+                    "underline": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    },
+                    "sign": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    }
+                },
+                "hint": {
+                    "message": {
+                        "foreground": "@theme.colors.palette.cyan.base"
+                    },
+                    "underline": {
+                        "foreground": "@theme.colors.palette.cyan.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.cyan.base"
+                    },
+                    "sign": {
+                        "foreground": "@theme.colors.palette.cyan.base"
+                    }
+                }
+            },
+            "diff": {
+                "added": {
+                    "text": {
+                        "foreground": "@theme.colors.palette.green.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.green.base"
+                    },
+                    "border": {
+                        "foreground": "@theme.colors.palette.green.base"
+                    }
+                },
+                "removed": {
+                    "text": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    },
+                    "border": {
+                        "foreground": "@theme.colors.palette.red.base"
+                    }
+                },
+                "changed": {
+                    "text": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    },
+                    "gutter": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    },
+                    "border": {
+                        "foreground": "@theme.colors.palette.blue.base"
+                    }
+                }
+            }
         }
     },
     "effects": {
@@ -134,51 +402,28 @@
                 "size": 0,
                 "passes": 0,
                 "noise": 0
-            },
-            "window_bg": {},
-            "inactive_windows": {},
-            "overlay": {},
-            "panel": {},
-            "wallpaper": {}
+            }
         },
         "glass": {
             "default": {
                 "enabled": false,
                 "blur": 0,
-                "tint": "palette.white",
+                "tint": "@theme.colors.palette.black.base",
                 "tint_opacity": 0,
                 "noise": 0,
-                "border": false,
-                "highlight": {
-                    "enabled": false,
-                    "color": "palette.white",
-                    "opacity": 0,
-                    "position": "top"
-                }
-            },
-            "panel": {},
-            "overlay": {},
-            "interactive": {},
-            "active_window": {},
-            "inactive_windows": {}
+                "border": false
+            }
         },
         "opacity": {
             "default": {
                 "value": 1
-            },
-            "active_window": {},
-            "inactive_windows": {},
-            "window_bg": {},
-            "panel": {}
+            }
         },
         "dimming": {
             "default": {
                 "enabled": false,
                 "strength": 0
-            },
-            "active_window": {},
-            "inactive_windows": {},
-            "overlay": {}
+            }
         },
         "shadows": {
             "default": {
@@ -186,40 +431,28 @@
                 "range": 0,
                 "offset_x": 0,
                 "offset_y": 0,
-                "color": "palette.black",
+                "color": "@theme.colors.palette.black.base",
                 "falloff": 0
-            },
-            "window_bg": {},
-            "overlay": {},
-            "panel": {}
+            }
         },
         "pixelate": {
             "default": {
                 "enabled": false,
                 "block_size": 1
-            },
-            "full_screen": {},
-            "wallpaper": {},
-            "app_icons": {}
+            }
         },
         "glow": {
             "default": {
                 "enabled": false,
-                "color": "UI.accent.base",
+                "color": "@theme.colors.palette.white.base",
                 "range": 0,
                 "intensity": 0
-            },
-            "active_window": {},
-            "window_bg": {},
-            "overlay": {}
+            }
         },
         "saturation": {
             "default": {
                 "value": 100
-            },
-            "full_screen": {},
-            "wallpaper": {},
-            "inactive_windows": {}
+            }
         }
     }
 }

@@ -1,28 +1,27 @@
-// LUTE adaptation of Catppuccin Mocha.
-// Palette: https://github.com/catppuccin/palette
-// Aims for a soft rounded look. Use with an anime landscape wallpaper!!
+// Catppuccin Mocha palette and Kitty colors: https://github.com/catppuccin/palette
+// MIT license: see lute/licenses/CATPPUCCIN-MIT.txt
+// v1 colors.semantic.feedback: "#bac2de"
 {
     "metadata": {
         "name": "Catppuccin Mocha",
-        "authors": ["Catppuccin Org"],
+        "authors": [
+            "Catppuccin Org"
+        ],
         "theme_version": "1.0.0",
-        "lute_version": "1.0.0",
-        "variant": "dark",
+        "lute_version": "2.0.0",
         "description": "The darkest Catppuccin flavor, with cool dark surfaces and pastel accents.",
+        "gtk-color-scheme": "dark",
         "lightest_ver": "catpuccin-latte",
         "lighter_ver": "catpuccin-macchiato"
     },
-
     "colors": {
-        // LUTE names map to Catppuccin's palette: orange = Peach,
-        // purple = Mauve, cyan = Teal, black = Crust and white = Text.
         "palette": {
             "black": "#11111b",
             "white": "#cdd6f4",
             "gray": {
-                "dark": "#45475a",  // Surface1
-                "base": "#6c7086",  // Overlay0
-                "light": "#bac2de"  // Subtext1
+                "dark": "#45475a",
+                "base": "#6c7086",
+                "light": "#bac2de"
             },
             "red": "#f38ba8",
             "orange": "#fab387",
@@ -33,37 +32,12 @@
             "purple": "#cba6f7",
             "pink": "#f5c2e7"
         },
-
-        "UI": {
-            "background": "#1e1e2e",  // Base
-            "surface": "#313244",     // Surface0
-            "foreground": "#cdd6f4",  // Text
-            "accent": "palette.purple",
-            "accent_alt": "#b4befe",  // Lavender
-            "selection": "#f5e0dc",   // Rosewater
-            "hover": "#45475a",       // Surface1
-            "overlay": "#181825",     // Mantle
-            "text": {
-                "base": "#cdd6f4",
-                "muted": "#a6adc8",    // Subtext0
-                "disabled": "#6c7086", // Overlay0
-                "inverse": "#1e1e2e"
-            },
-            "border": {
-                "base": "UI.background.base",
-                "focused": "#b4befe"
-            }
-        },
-
         "semantic": {
             "info": "#89b4fa",
             "warning": "#f9e2af",
             "error": "#f38ba8",
-            "success": "#a6e3a1",
-            "feedback": "#bac2de"
+            "success": "#a6e3a1"
         },
-
-        // Indexed ANSI values from the official Catppuccin Kitty Mocha port.
         "terminal": {
             "background_opacity": 0.75,
             "ansi": {
@@ -87,7 +61,6 @@
             "foreground": "#cdd6f4",
             "background": "#1e1e2e",
             "cursor": "#f5e0dc",
-            "cursor_text": "#1e1e2e",
             "selection": {
                 "background": "#f5e0dc",
                 "foreground": "#1e1e2e"
@@ -101,10 +74,39 @@
             }
         }
     },
+    "apps": {
+        "terminal_emulator": {
+            "cursor": {
+                "text": {"foreground": "#1e1e2e"}
+            }
+        }
+    },
     "geometry": {
         "corner_shape": "round",
         "corner_radius": 12,
-	"gaps": 8,
-	"border_width": 3
+        "gaps": 8,
+        "border_width": 3
+    },
+    "UI": {
+        "colors": {
+            "background": "#1e1e2e",
+            "surface": "#313244",
+            "foreground": "#cdd6f4",
+            "accent": "@theme.colors.palette.purple",
+            "accent_alt": "#b4befe",
+            "selection": "#f5e0dc",
+            "hover": "#45475a",
+            "overlay": "#181825",
+            "text": {
+                "base": "#cdd6f4",
+                "muted": "#a6adc8",
+                "disabled": "#6c7086",
+                "inverse": "#1e1e2e"
+            },
+            "border": {
+                "base": "@theme.UI.colors.background.base",
+                "focused": "#b4befe"
+            }
+        }
     }
 }
