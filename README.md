@@ -22,7 +22,7 @@
 - Windows-only apps.
 
 ## Installation
-From the v2 source directory, run `pipx install .` to install LUTE and its dependencies. The GitHub version may not yet contain these v2 changes.
+From the source directory, run `pipx install .` to install LUTE and its dependencies. 
 
 Themes are not installed by pipx; put theme JSONC files in `~/.config/lute/themes/` (or `$XDG_CONFIG_HOME/lute/themes/`).
 
@@ -32,4 +32,4 @@ Open Issues to discuss whether your feature may or may not be added, and if yes,
 
 
 [^1]: keep in mind that this software is an early alpha so an app being "supported" means that it MOSTLY works.
-[^2]: LUTE's code was AI-assisted, and AI-generated plugins were human-reviewed.
+[^2]: LUTE's code was AI-assisted, and AI-generated plugins (not all were written by AI!) were human-reviewed.
