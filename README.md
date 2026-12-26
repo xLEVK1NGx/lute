@@ -22,7 +22,7 @@
 - Windows-only apps.
 
 ## Installation
-From the source directory, run `pipx install .` to install LUTE and its dependencies. 
+Run `pipx install "git+https://github.com/xLEVK1NGx/lute.git"` to install. Should work on any distro (99%) and maybe on mac idk. 
 
 Themes are not installed by pipx; put theme JSONC files in `~/.config/lute/themes/` (or `$XDG_CONFIG_HOME/lute/themes/`).
 
