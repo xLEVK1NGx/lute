@@ -155,10 +155,11 @@ class GtkPlugin(Plugin):
             try:
                 result = subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", self.preference],
                                         capture_output=True, text=True, timeout=5, check=False)
-                if result.returncode != 0:
+                if result.returncode != 0 and config.Config.load().verbosity >= 2:
                     print("[warning]Warning:[/] Couldn't set GTK light/dark preference with gsettings.")
             except (OSError, subprocess.SubprocessError):
-                print("[warning]Warning:[/] Couldn't set GTK light/dark preference with gsettings.")
+                if config.Config.load().verbosity >= 2:
+                    print("[warning]Warning:[/] Couldn't set GTK light/dark preference with gsettings.")
         print("[notice]Some GTK apps may need to be reopened to load the CSS.")
 
     def help_install(self, ez_mode=False) -> None:

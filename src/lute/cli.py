@@ -41,7 +41,16 @@ def main():
 
     # LUTE's own plugin restores generated CLI styles when overrides are enabled.
     from lute.plugins.lute import LutePlugin
-    LutePlugin().load_styles(config)
+    stdout, stderr = sys.stdout, sys.stderr
+    quiet = open(os.devnull, "w") if config.verbosity == 0 else None
+    try:
+        if quiet:
+            sys.stdout = sys.stderr = quiet
+        LutePlugin().load_styles(config)
+    finally:
+        sys.stdout, sys.stderr = stdout, stderr
+        if quiet:
+            quiet.close()
 
     argv = sys.argv
     argc = len(argv)
@@ -174,10 +183,9 @@ def lute_set(theme_name, verbose=False):
             if config.verbosity >= 3:
                 print(f"[notice]{plugin.display_name} is turned off in config.")
             continue
-        # Existing plugins print directly too. Keep those messages quiet at
-        # levels 0 and 1; they remain responsible for their own subprocesses.
+        # Plugins print directly too; keep them quiet only at level 0.
         stdout, stderr = sys.stdout, sys.stderr
-        quiet = open(os.devnull, "w") if config.verbosity < 2 else None
+        quiet = open(os.devnull, "w") if config.verbosity == 0 else None
         error = None
         start = perf_counter()
         try:
@@ -191,10 +199,10 @@ def lute_set(theme_name, verbose=False):
                 plugin.help_install(ez_mode=config.ez_mode)
 
             if config.ez_mode:
-                if verbose and config.verbosity >= 3: print(f"[regular]Generating ez overrides for [accent]{plugin.display_name}[/]...")
+                if config.verbosity >= 1: print(f"[regular]Generating ez overrides for [accent]{plugin.display_name}[/]...")
                 plugin.generate_overrides(theme)
             else:
-                if verbose and config.verbosity >= 3: print(f"[regular]Generating values for [accent]{plugin.display_name}[/]...")
+                if config.verbosity >= 1: print(f"[regular]Generating values for [accent]{plugin.display_name}[/]...")
                 plugin.generate_variables(theme)
             plugin.refresh()
         except (Exception, SystemExit) as caught:

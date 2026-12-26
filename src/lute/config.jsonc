@@ -3,7 +3,7 @@
     // No theme is selected on first launch.
     "selected_theme": null,
     "ez_mode": false,
-    // 0: silent; 1: results and errors; 2: warnings; 3: debug.
+    // 0: silent; 1: errors, plugin messages and results; 2: warnings; 3: debug.
     "verbosity": 2,
     // The lute plugin exports CLI colors, or applies them when ez_mode is on.
     "plugins": {"kitty": false, "hyprland": false, "quickshell": false, "nvim": false, "lute": false, "vivaldi": false, "gtk": false},
