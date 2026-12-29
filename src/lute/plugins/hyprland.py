@@ -68,6 +68,8 @@ class HyprlandPlugin(Plugin):
             "shadow_range": fx.shadows.window_bg.range,
             "shadow_render_power": max(1, int(fx.shadows.window_bg.falloff * 4)) if fx.shadows.window_bg.falloff is not None else None,
             "shadow_color": fx.shadows.window_bg.color,
+            "shadow_offset": [fx.shadows.window_bg.offset_x, fx.shadows.window_bg.offset_y],
+
             "active_opacity": fx.opacity.active_window.value,
             "inactive_opacity": fx.opacity.inactive_windows.value,
             "font_family": font.normal.family,

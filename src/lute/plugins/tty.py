@@ -36,6 +36,7 @@ class TtyPlugin(Plugin):
     def generate_variables(self, theme) -> None:
         self.apply = False
         self.write_palette(theme)
+        self.apply = True
 
     def generate_overrides(self, theme) -> None:
         self.apply = False
@@ -51,29 +52,36 @@ class TtyPlugin(Plugin):
             if not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
                 raise ValueError(f"TTY ANSI color {index} must be a six-digit RGB color")
             colors.append(tuple(int(value[offset:offset + 2], 16) for offset in (1, 3, 5)))
-        path = config.xdg_config_home() / "lute" / "tty" / "vtrgb"
+        path = config.xdg_config_home() / "vtrgb"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("".join(",".join(str(color[channel]) for color in colors) + "\n" for channel in range(3)), encoding="utf-8")
 
     def refresh(self, quiet=True) -> None:
         if not self.apply:
             return
-        executable = shutil.which("setvtrgb")
+        executable = shutil.which("setvtrgb", path="/usr/bin:/bin")
         if not executable:
             raise RuntimeError("setvtrgb was not found; install the kbd package")
-        # The dedicated service avoids changing another console setup's files.
-        unit = ("[Unit]\nDescription=Apply LUTE virtual console colors\nAfter=systemd-vconsole-setup.service\n\n"
+        path = config.xdg_config_home() / "vtrgb"
+
+        # systemd parses its own quoting and expands percent specifiers.
+        def unit_arg(value):
+            value = str(value)
+            if any(char in value for char in "\n\r\0"):
+                raise ValueError("TTY palette path cannot contain a newline or NUL")
+            return '"' + value.replace("%", "%%").replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+        unit = ("[Unit]\nDescription=Apply LUTE virtual console colors\n"
+                "After=systemd-vconsole-setup.service\n\n"
                 "[Service]\nType=oneshot\n"
-                f"ExecStart={executable} -C /dev/tty0 /etc/lute/vtrgb\n\n"
+                f"ExecStart={unit_arg(executable)} -C /dev/tty0 {unit_arg(path)}\n\n"
                 "[Install]\nWantedBy=multi-user.target\n")
-        path = config.xdg_config_home() / "lute" / "tty" / "vtrgb"
-        print("[notice]TTY overrides need sudo to install and apply the console palette.")
-        subprocess.run(["sudo", "install", "-D", "-m", "644", str(path), "/etc/lute/vtrgb"], check=True)
+        print("[notice]TTY needs sudo to apply the palette and enable its boot service.")
         subprocess.run(["sudo", "tee", "/etc/systemd/system/lute-vtrgb.service"], input=unit, text=True,
                        stdout=subprocess.DEVNULL, check=True)
         subprocess.run(["sudo", "systemctl", "daemon-reload"], check=True)
-        subprocess.run(["sudo", "systemctl", "enable", "--now", "lute-vtrgb.service"], check=True)
-        print("[notice]TTY palette installed and applied. Boot-time colors before the service runs are unchanged.")
+        subprocess.run(["sudo", "systemctl", "enable", "lute-vtrgb.service"], check=True)
+        subprocess.run(["sudo", executable, "-C", "/dev/tty0", str(path)], check=True)
 
     def help_install(self, ez_mode=False) -> None:
         print("[instruction]Install kbd to apply the generated TTY palette with setvtrgb.")

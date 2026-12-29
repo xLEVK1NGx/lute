@@ -1,210 +1,201 @@
 // Theme made by LEVK1NG (me!!!1) that aims to look cyberpunk-ish
 // Centered around orange cos that's my fav color <3
 {
-    "metadata": {
-        "name": "LEVK1NG's theme",
-        "authors": [
-            "levk1ng"
-        ],
-        "theme_version": "1.0.0",
-        "lute_version": "2.0.0",
-        "description": "Theme designed and used by LEVK1NG, creator of LUTE.",
-        "gtk-color-scheme": "dark"
-    },
-    "colors": {
-        "palette": {
-            "black": "#000000",
-            "white": "#ffffff",
-            "gray": {
-                "dark": "#20201a",
-                "base": "#707070",
-                "light": "#dddddd"
-            },
-            "red": {
-                "base": "#e7024e",
-                "light": "#ff004e"
-            },
-            "orange": {
-                "light": "#ffa342",
-                "base": "#ff7700",
-                "dark": "#e65b00"
-            },
-            "yellow": {
-                "base": "#e5e34f",
-                "light": "#ffd700"
-            },
-            "green": {
-                "base": "#05e06f",
-                "light": "#05ff66"
-            },
-            "cyan": {
-                "base": "#01dbdb",
-                "light": "#00ffff"
-            },
-            "blue": {
-                "base": "#3838ff",
-                "light": "#0033ff"
-            },
-            "purple": {
-                "base": "#a855ff",
-                "light": "#c080ff"
-            },
-            "pink": {
-                "base": "#ec4cc6",
-                "light": "#e137f0"
-            }
-        },
-        "semantic": {
-            "info": "@theme.colors.palette.cyan.base",
-            "warning": "@theme.colors.palette.orange.base",
-            "error": "@theme.colors.palette.red.base",
-            "success": "@theme.colors.palette.green.base"
-        },
-        "terminal": {
-            "background_opacity": 0.8,
-            "ansi": {
-                "0": "@theme.colors.palette.black.base",
-                "1": "@theme.colors.palette.red.base",
-                "2": "@theme.colors.palette.green.base",
-                "3": "@theme.colors.palette.yellow.base",
-                "4": "@theme.colors.palette.blue.base",
-                "5": "@theme.colors.palette.pink.base",
-                "6": "@theme.colors.palette.cyan.base",
-                "7": "@theme.colors.palette.gray.light",
-                "8": "@theme.colors.palette.gray.base",
-                "9": "@theme.colors.palette.red.light",
-                "10": "@theme.colors.palette.green.light",
-                "11": "@theme.colors.palette.orange.base", // i set it to orange to use with p10k
-                "12": "@theme.colors.palette.blue.light",
-                "13": "@theme.colors.palette.pink.light",
-                "14": "@theme.colors.palette.cyan.light",
-                "15": "@theme.colors.palette.white.base"
-            },
-            "foreground": "@theme.colors.palette.gray.light",
-            "background": "@theme.colors.terminal.ansi[0]" // referencing numbers is weird lowk...
-        }
-    },
-    "geometry": {
-        "corner_shape": "beveled",
-        "corner_radius": 16,
-        "border_width": 2,
-        "gaps": {
-            "inner": 8,
-            "outer": 8
-        }
-    },
-    "fonts": {
-        "sizes": {
-            "min": "10pt",
-            "base": "11pt",
-            "max": "18pt"
-        },
-        "normal": {
-            "family": "CodeNewRoman Nerd Font Propo"
-        },
-        "title": {
-            "family": "Ndot 57" // the led-dot-matrix that Nothing uses. i love it.
-        },
-        "monospace": {
-            "family": "CodeNewRoman Nerd Font"
-        }
-    },
-    "effects": {
-        "shadows": {
-            "default": {
-                "enabled": true,
-                "range": 3,
-                "offset_x": 10,
-                "offset_y": 10,
-                "color": "#222233aa"
-            }
-        },
-        "blur": {
-            "default": {
-                "enabled": false,
-                "size": 3,
-                "passes": 2,
-                "noise": 0.1
-            }
-        }
-    },
-    "apps": {
-        "code_editor": {
-            "syntax": {
-                "keywords": "@theme.colors.palette.pink.base",
-                "strings": "@theme.colors.palette.green.light",
-                "functions": "@theme.colors.palette.yellow.base",
-                "variables": "@theme.colors.palette.cyan.base",
-                "types": "@theme.colors.palette.cyan.base",
-                "numbers": "@theme.colors.palette.green.base",
-                "constants": "@theme.colors.palette.cyan.base",
-                "comments": "@theme.colors.palette.gray.light",
-                "operators": "@theme.colors.palette.gray.light",
-                "punctuation": "@theme.colors.palette.gray.light",
-                "parameters": "@theme.colors.palette.cyan.base",
-                "properties": "@theme.colors.palette.cyan.base",
-                "namespaces": "@theme.colors.palette.cyan.base",
-                "booleans": "@theme.colors.palette.cyan.base",
-                "escapes": "@theme.colors.palette.yellow.base",
-                "tags": "@theme.colors.palette.cyan.base",
-                "preprocessor": "@theme.colors.palette.pink.base",
-                "builtins": "@theme.colors.palette.cyan.base",
-                "methods": "@theme.colors.palette.yellow.base",
-                "classes": "@theme.colors.palette.cyan.base",
-                "interfaces": "@theme.colors.palette.cyan.base",
-                "enums": "@theme.colors.palette.cyan.base",
-                "enum_members": "@theme.colors.palette.cyan.base",
-                "fields": "@theme.colors.palette.cyan.base",
-                "attributes": "@theme.colors.palette.cyan.base",
-                "decorators": "@theme.colors.palette.yellow.base",
-                "macros": "@theme.colors.palette.yellow.base",
-                "imports": "@theme.colors.palette.pink.base",
-                "modules": "@theme.colors.palette.cyan.base",
-                "regex": "@theme.colors.palette.red.base",
-                "characters": "@theme.colors.palette.orange.base",
-                "special_strings": "@theme.colors.palette.orange.base",
-                "documentation": "@theme.colors.palette.green.base",
-                "documentation_tags": "@theme.colors.palette.cyan.base",
-                "labels": "@theme.colors.palette.cyan.base",
-                "exceptions": "@theme.colors.palette.pink.base",
-                "special_identifiers": "@theme.colors.palette.cyan.base",
-                "self_references": "@theme.colors.palette.cyan.base",
-                "type_parameters": "@theme.colors.palette.cyan.base",
-                "annotations": "@theme.colors.palette.yellow.base",
-                "markup_headings": "@theme.colors.palette.cyan.base",
-                "markup_links": "@theme.colors.palette.cyan.base",
-                "markup_code": "@theme.colors.palette.orange.base",
-                "markup_emphasis": "@theme.colors.palette.gray.light",
-                "markup_strong": "@theme.colors.palette.gray.light",
-                "diff_added": "@theme.colors.palette.green.base",
-                "diff_removed": "@theme.colors.palette.red.base"
-            }
-        }
-    },
-    "UI": {
-        "colors": {
-            "background": {
-                "base": "#181813",
-                "dark": "#10100d",
-                "light": "#20201a"
-            },
-            "surface": "@theme.colors.palette.gray.dark",
-            "foreground": "@theme.colors.palette.gray.light",
-            "accent": "@theme.colors.palette.orange",
-            "accent_alt": "@theme.colors.palette.orange.dark",
-            "selection": "@theme.colors.palette.orange.base",
-            "hover": "@theme.colors.palette.orange.light",
-            "overlay": "#151512",
-            "text": {
-                "base": "@theme.colors.palette.gray.light",
-                "muted": "@theme.colors.palette.gray.base",
-                "disabled": "@theme.colors.palette.gray.base",
-                "inverse": "@theme.UI.colors.background.base"
-            },
-            "border": {
-                "base": "@theme.UI.colors.background.base",
-                "focused": "@theme.colors.palette.orange.dark"
-            }
-        }
-    }
+	"metadata": {
+		"name": "LEVK1NG's theme",
+		"authors": [
+			"levk1ng"
+		],
+		"theme_version": "1.0.0",
+		"lute_version": "2.0.0",
+		"description": "Theme designed and used by LEVK1NG, creator of LUTE.",
+		"gtk-color-scheme": "dark"
+	},
+	"colors": {
+		"palette": {
+			"black": "#000000",
+			"white": "#ffffff",
+			"gray": {
+				"dark": "#20201a",
+				"base": "#707070",
+				"light": "#dddddd"
+			},
+			"red": {
+				"base": "#e7024e",
+				"light": "#ff004e"
+			},
+			"orange": {
+				"light": "#ffa342",
+				"base": "#ff7700",
+				"dark": "#e65b00"
+			},
+			"yellow": {
+				"base": "#e5e34f",
+				"light": "#ffd700"
+			},
+			"green": {
+				"base": "#05e06f",
+				"light": "#05ff66"
+			},
+			"cyan": {
+				"base": "#01dbdb",
+				"light": "#00ffff"
+			},
+			"blue": {
+				"base": "#3838ff",
+				"light": "#0033ff"
+			},
+			"purple": {
+				"base": "#a855ff",
+				"light": "#c080ff"
+			},
+			"pink": {
+				"base": "#ec4cc6",
+				"light": "#e137f0"
+			}
+		},
+		"semantic": {
+			"info": "@theme.colors.palette.cyan.base",
+			"warning": "@theme.colors.palette.orange.base",
+			"error": "@theme.colors.palette.red.base",
+			"success": "@theme.colors.palette.green.base"
+		},
+		"terminal": {
+			"background_opacity": 0.8,
+			"ansi": {
+				"0": "@theme.colors.palette.black.base",
+				"1": "@theme.colors.palette.red.base",
+				"2": "@theme.colors.palette.green.base",
+				"3": "@theme.colors.palette.yellow.base",
+				"4": "@theme.colors.palette.blue.base",
+				"5": "@theme.colors.palette.pink.base",
+				"6": "@theme.colors.palette.cyan.base",
+				"7": "@theme.colors.palette.gray.light",
+				"8": "@theme.colors.palette.gray.base",
+				"9": "@theme.colors.palette.red.light",
+				"10": "@theme.colors.palette.green.light",
+				"11": "@theme.colors.palette.orange.base", // i set it to orange to use with p10k
+				"12": "@theme.colors.palette.blue.light",
+				"13": "@theme.colors.palette.pink.light",
+				"14": "@theme.colors.palette.cyan.light",
+				"15": "@theme.colors.palette.white.base"
+			},
+			"foreground": "@theme.colors.palette.gray.light",
+			"background": "@theme.colors.terminal.ansi[0]" // referencing numbers is weird lowk...
+		}
+	},
+	"geometry": {
+		"corner_shape": "beveled",
+		"corner_radius": 16,
+		"border_width": 2,
+		"gaps": {
+			"inner": 8,
+			"outer": 8
+		}
+	},
+	"fonts": {
+		"sizes": {
+			"min": "10pt",
+			"base": "11pt",
+			"max": "18pt"
+		},
+		"normal": {
+			"family": "CodeNewRoman Nerd Font Propo"
+		},
+		"title": {
+			"family": "Ndot 57" // the led-dot-matrix that Nothing uses. i love it.
+		},
+		"monospace": {
+			"family": "CodeNewRoman Nerd Font"
+		}
+	},
+	"effects": {
+		"blur": {
+			"default": {
+				"enabled": true,
+				"size": 3,
+				"passes": 2,
+				"noise": 0.1
+			}
+		}
+	},
+	"apps": {
+		"code_editor": {
+			"syntax": {
+				"keywords": "@theme.colors.palette.pink.base",
+				"strings": "@theme.colors.palette.green.light",
+				"functions": "@theme.colors.palette.yellow.base",
+				"variables": "@theme.colors.palette.cyan.base",
+				"types": "@theme.colors.palette.cyan.base",
+				"numbers": "@theme.colors.palette.green.base",
+				"constants": "@theme.colors.palette.cyan.base",
+				"comments": "@theme.colors.palette.gray.light",
+				"operators": "@theme.colors.palette.gray.light",
+				"punctuation": "@theme.colors.palette.gray.light",
+				"parameters": "@theme.colors.palette.cyan.base",
+				"properties": "@theme.colors.palette.cyan.base",
+				"namespaces": "@theme.colors.palette.cyan.base",
+				"booleans": "@theme.colors.palette.cyan.base",
+				"escapes": "@theme.colors.palette.yellow.base",
+				"tags": "@theme.colors.palette.cyan.base",
+				"preprocessor": "@theme.colors.palette.pink.base",
+				"builtins": "@theme.colors.palette.cyan.base",
+				"methods": "@theme.colors.palette.yellow.base",
+				"classes": "@theme.colors.palette.cyan.base",
+				"interfaces": "@theme.colors.palette.cyan.base",
+				"enums": "@theme.colors.palette.cyan.base",
+				"enum_members": "@theme.colors.palette.cyan.base",
+				"fields": "@theme.colors.palette.cyan.base",
+				"attributes": "@theme.colors.palette.cyan.base",
+				"decorators": "@theme.colors.palette.yellow.base",
+				"macros": "@theme.colors.palette.yellow.base",
+				"imports": "@theme.colors.palette.pink.base",
+				"modules": "@theme.colors.palette.cyan.base",
+				"regex": "@theme.colors.palette.red.base",
+				"characters": "@theme.colors.palette.orange.base",
+				"special_strings": "@theme.colors.palette.orange.base",
+				"documentation": "@theme.colors.palette.green.base",
+				"documentation_tags": "@theme.colors.palette.cyan.base",
+				"labels": "@theme.colors.palette.cyan.base",
+				"exceptions": "@theme.colors.palette.pink.base",
+				"special_identifiers": "@theme.colors.palette.cyan.base",
+				"self_references": "@theme.colors.palette.cyan.base",
+				"type_parameters": "@theme.colors.palette.cyan.base",
+				"annotations": "@theme.colors.palette.yellow.base",
+				"markup_headings": "@theme.colors.palette.cyan.base",
+				"markup_links": "@theme.colors.palette.cyan.base",
+				"markup_code": "@theme.colors.palette.orange.base",
+				"markup_emphasis": "@theme.colors.palette.gray.light",
+				"markup_strong": "@theme.colors.palette.gray.light",
+				"diff_added": "@theme.colors.palette.green.base",
+				"diff_removed": "@theme.colors.palette.red.base"
+			}
+		}
+	},
+	"UI": {
+		"colors": {
+			"background": {
+				"base": "#181813",
+				"dark": "#10100d",
+				"light": "#20201a"
+			},
+			"surface": "@theme.colors.palette.gray.dark",
+			"foreground": "@theme.colors.palette.gray.light",
+			"accent": "@theme.colors.palette.orange",
+			"accent_alt": "@theme.colors.palette.orange.dark",
+			"selection": "@theme.colors.palette.orange.base",
+			"hover": "@theme.colors.palette.orange.light",
+			"overlay": "#151512",
+			"text": {
+				"base": "@theme.colors.palette.gray.light",
+				"muted": "@theme.colors.palette.gray.base",
+				"disabled": "@theme.colors.palette.gray.base",
+				"inverse": "@theme.UI.colors.background.base"
+			},
+			"border": {
+				"base": "@theme.UI.colors.background.base",
+				"focused": "@theme.colors.palette.orange.dark"
+			}
+		}
+	}
 }
